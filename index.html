@@ -81,15 +81,15 @@ tbody tr:hover{background:#f8fbf9}
 <body>
 <div id="loginScreen" class="login hidden">
  <div class="logo"><div>🌿 UPPB KARYA MAKMUR</div><small>SISTEM ADMINISTRASI LELANG KARET</small></div>
- <div id="setupInfo" class="notice hidden">Buat akun ADMIN pertama kali. Simpan username dan password dengan baik.</div>
+ <div id="setupInfo" class="notice hidden">Masuk menggunakan email dan password akun Supabase yang sudah didaftarkan sebagai admin.</div>
  <h2 id="loginTitle">Login Admin</h2>
  <form id="loginForm">
-  <div class="field"><label>Username</label><input id="username" required autocomplete="username"></div>
+  <div class="field"><label>Email akun Supabase</label><input id="username" type="email" required autocomplete="username" placeholder="nama@email.com"></div>
   <div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div>
   <div id="confirmWrap" class="field hidden"><label>Ulangi password</label><input id="confirmPassword" type="password"></div>
   <button style="width:100%" id="loginSubmit">Masuk</button>
  </form>
- <p class="muted" style="margin-top:14px">Data disimpan di perangkat/browser ini. Lakukan backup secara berkala.</p>
+ <p class="muted" style="margin-top:14px">Login dan data aplikasi tersimpan di Supabase sehingga dapat digunakan bersama dari perangkat berbeda. Tetap lakukan backup berkala.</p>
 </div>
 <div id="app" class="hidden">
 <header class="top"><div class="brand">🌿 UPPB KARYA MAKMUR<small>Sistem Administrasi Lelang Karet</small></div><div class="row" style="flex:0;min-width:max-content"><span id="adminLabel" class="muted" style="color:#e1eee5">ADMIN</span><button class="secondary small" id="logoutBtn">Keluar</button></div></header>
@@ -213,7 +213,12 @@ tbody tr:hover{background:#f8fbf9}
 </section>
 </main></div></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://xdvymivxwvshflxomdmk.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_d1Omcfp4CuNEgkQQJmnlaA_QV95T8EH";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null, cloudSaveQueue=Promise.resolve();
 const KEY='uppb_karya_makmur_v1', AUTH='uppb_karya_makmur_auth';
 const $=id=>document.getElementById(id);
 const today=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
@@ -224,16 +229,36 @@ db.periods=(db.periods||[]).map(p=>{let legacy=db.feeRates?.[String(p.date||'').
 function blank(){return {schemaVersion:5,people:[],periods:[],weights:[],savings:[],workers:[],thrRate:100,feeRates:{},ledger:[],auditTrail:[],governance:{chair:'',treasurer:'',secretary:''},savedReports:[]}}
 function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
 let lastSavedState=JSON.stringify(db);
-function save(){try{let collections=['people','periods','weights','savings','workers','ledger','feeRates','thrRate','savedReports'];let now=JSON.stringify(db);if(now!==lastSavedState){let before=JSON.parse(lastSavedState||'{}'),changed=collections.filter(k=>JSON.stringify(before[k]??null)!==JSON.stringify(db[k]??null));if(changed.length){db.auditTrail??=[];db.auditTrail.push({id:id(),at:new Date().toISOString(),actor:(()=>{try{return JSON.parse(localStorage.getItem(AUTH)||'{}').u||'ADMIN'}catch(e){return 'ADMIN'}})(),action:'PERUBAHAN DATA',details:changed.join(', '),counts:changed.map(k=>k+': '+(Array.isArray(db[k])?db[k].length:'diperbarui')).join(' | ')});if(db.auditTrail.length>5000)db.auditTrail=db.auditTrail.slice(-5000)}}localStorage.setItem(KEY,JSON.stringify(db));lastSavedState=JSON.stringify(db);renderAll()}catch(e){alert('Data gagal disimpan ke penyimpanan browser. Segera unduh backup dan kosongkan ruang penyimpanan. Detail: '+(e?.message||e))}}
+function save(){try{let collections=['people','periods','weights','savings','workers','ledger','feeRates','thrRate','savedReports'];let now=JSON.stringify(db);if(now!==lastSavedState){let before=JSON.parse(lastSavedState||'{}'),changed=collections.filter(k=>JSON.stringify(before[k]??null)!==JSON.stringify(db[k]??null));if(changed.length){db.auditTrail??=[];db.auditTrail.push({id:id(),at:new Date().toISOString(),actor:currentUser?.email||'ADMIN',action:'PERUBAHAN DATA',details:changed.join(', '),counts:changed.map(k=>k+': '+(Array.isArray(db[k])?db[k].length:'diperbarui')).join(' | ')});if(db.auditTrail.length>5000)db.auditTrail=db.auditTrail.slice(-5000)}}localStorage.setItem(KEY,JSON.stringify(db));lastSavedState=JSON.stringify(db);renderAll();if(currentUser){const snapshot=JSON.parse(JSON.stringify(db));cloudSaveQueue=cloudSaveQueue.then(async()=>{const {error}=await supabaseClient.from('uppb_data').upsert({id:1,payload:snapshot,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'id'});if(error){console.error('Supabase save error:',error);alert('Data tersimpan di perangkat ini, tetapi gagal disinkronkan ke Supabase: '+error.message)}}).catch(err=>{console.error(err);alert('Sinkronisasi Supabase gagal. Periksa koneksi internet.')})}}catch(e){alert('Data gagal disimpan. Detail: '+(e?.message||e))}}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function activePeriod(){return db.periods.filter(p=>p.status==='open'||!p.status).slice().sort((a,b)=>b.date.localeCompare(a.date))[0]}
 function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));renderAll()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
-function authInit(){const a=localStorage.getItem(AUTH);$('loginScreen').classList.remove('hidden');$('app').classList.add('hidden');if(!a){$('setupInfo').classList.remove('hidden');$('confirmWrap').classList.remove('hidden');$('loginTitle').textContent='Buat Akun Admin';$('loginSubmit').textContent='Buat Akun & Masuk'}else{$('setupInfo').classList.add('hidden');$('confirmWrap').classList.add('hidden');$('loginTitle').textContent='Login Admin';$('loginSubmit').textContent='Masuk'}}
-$('loginForm').onsubmit=e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;if(!localStorage.getItem(AUTH)){if(p.length<6)return alert('Password minimal 6 karakter.');if(p!==$('confirmPassword').value)return alert('Konfirmasi password tidak sama.');localStorage.setItem(AUTH,JSON.stringify({u,p}));loginOK()}else{const a=JSON.parse(localStorage.getItem(AUTH));if(u===a.u&&p===a.p)loginOK();else alert('Username atau password salah.')}};
-function loginOK(){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('adminLabel').textContent='ADMIN';$('periodDate').value=today();updatePeriodPriceBreakdown();renderAll()}
-$('logoutBtn').onclick=()=>{ $('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginForm').reset();authInit()};authInit();
+function authInit(){ $('loginScreen').classList.remove('hidden');$('app').classList.add('hidden');$('setupInfo').classList.remove('hidden');$('confirmWrap').classList.add('hidden');$('loginTitle').textContent='Login Admin';$('loginSubmit').textContent='Masuk'; }
+async function loadCloudData(){
+ const {data,error}=await supabaseClient.from('uppb_data').select('payload').eq('id',1).maybeSingle();
+ if(error) throw error;
+ if(data?.payload && typeof data.payload==='object'){
+  db={...blank(),...data.payload};db.feeRates??={};db.ledger??=[];db.auditTrail??=[];db.governance??={chair:'',treasurer:'',secretary:''};db.savedReports??=[];
+  db.periods=(db.periods||[]).map(p=>{let legacy=db.feeRates?.[String(p.date||'').slice(0,4)]||{};return {...p,feeDusunRate:p.feeDusunRate??Number(legacy.dusun||0),feeDesaRate:p.feeDesaRate??Number(legacy.desa||0),feeKasRate:p.feeKasRate??Number(legacy.kas||0),workerRate:p.workerRate??0};});
+ } else {
+  // Jika baris cloud belum ada, pertahankan data lokal yang mungkin sudah dibuat dan kirim sebagai data awal.
+  const {error:insertError}=await supabaseClient.from('uppb_data').upsert({id:1,payload:db,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'id'});
+  if(insertError) throw insertError;
+ }
+ localStorage.setItem(KEY,JSON.stringify(db));lastSavedState=JSON.stringify(db);
+}
+async function loginOK(user){
+ currentUser=user;
+ try{await loadCloudData();}
+ catch(err){currentUser=null;alert('Login berhasil, tetapi data online belum dapat dibuka. Periksa aturan akses RLS tabel uppb_data. Pesan: '+(err?.message||err));return;}
+ $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('adminLabel').textContent=user.email||'ADMIN';$('periodDate').value=today();updatePeriodPriceBreakdown();renderAll();
+}
+$('loginForm').onsubmit=async e=>{e.preventDefault();const email=$('username').value.trim(),password=$('password').value;$('loginSubmit').disabled=true;$('loginSubmit').textContent='Memeriksa...';try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;await loginOK(data.user)}catch(err){alert('Login gagal: '+(err?.message||'Periksa email dan password Supabase.'))}finally{$('loginSubmit').disabled=false;$('loginSubmit').textContent='Masuk'}};
+$('logoutBtn').onclick=async()=>{await supabaseClient.auth.signOut();currentUser=null;$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginForm').reset();authInit()};
+authInit();
+(async()=>{const {data}=await supabaseClient.auth.getSession();if(data?.session?.user)await loginOK(data.session.user)})();
 $('personForm').onsubmit=e=>{e.preventDefault();let pid=$('personId').value,n=$('personName').value.trim();if(db.people.some(p=>p.name.toLowerCase()===n.toLowerCase()&&p.id!==pid))return alert('Nama penimbang sudah terdaftar.');if(pid){db.people=db.people.map(p=>p.id===pid?{...p,name:n}:p)}else db.people.push({id:id(),name:n});$('personForm').reset();$('personId').value='';save()};
 $('cancelPerson').onclick=()=>{$('personForm').reset();$('personId').value=''};
 function editPerson(pid){let p=db.people.find(x=>x.id===pid);$('personId').value=p.id;$('personName').value=p.name;page('penimbang')}
