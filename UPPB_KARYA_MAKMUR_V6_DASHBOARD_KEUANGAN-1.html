@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174a35">
+<title>UPPB Karya Makmur - Sistem Administrasi & Keuangan</title>
+<style>
+:root{--green:#174a35;--green2:#226b4a;--bg:#f3f6f4;--ink:#17231d;--muted:#66736b;--line:#dce5df;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:650}
+button.secondary{background:#e7efe9;color:var(--green)}button.danger{background:#b42318}button.small{padding:7px 10px;font-size:13px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:0 0 6px}.field{margin-bottom:13px}
+h1,h2,h3,p{margin-top:0}h1{font-size:22px}h2{font-size:19px;margin-bottom:15px}h3{font-size:16px}
+.top{background:var(--green);color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.3px}.brand small{display:block;font-weight:500;color:#d3e6d9;font-size:11px}
+.wrap{max-width:1200px;margin:auto;padding:18px}.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav,.panel,.stat{background:white;border:1px solid var(--line);border-radius:14px}
+nav{padding:10px;height:max-content;position:sticky;top:12px}
+nav button{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;color:#34483c;font-weight:600;border-radius:11px;transition:.18s}nav button .ico{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:8px;border-radius:8px;background:#e9f2ec;font-size:16px}
+nav button.active,nav button:hover{background:#e9f2ec;color:var(--green)}
+.panel{padding:18px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f5f8f6;color:#435349}
+.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.pill{display:inline-block;background:#e9f2ec;color:var(--green);padding:4px 8px;border-radius:99px;font-size:12px}
+.notice{padding:12px;background:#fff8e6;border:1px solid #f1dfad;border-radius:10px;color:#66501b;font-size:13px}
+.login{max-width:420px;margin:7vh auto;padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #193c2512}
+.login .logo{text-align:center;background:var(--green);color:white;padding:22px;border-radius:13px;margin-bottom:20px}
+.login .logo div{font-size:21px;font-weight:800}.right{margin-left:auto}
+
+:root{--green:#145b3d;--green2:#21865a;--bg:#f2f6f3;--ink:#172820;--muted:#66776d;--line:#dce8df;--white:#fff;--red:#b42318;--shadow:0 12px 32px rgba(22,66,43,.07)}
+body{background:radial-gradient(circle at 90% 0%,#e2f3e8 0,transparent 28%),var(--bg);color:var(--ink)}
+.top{background:linear-gradient(115deg,#10452f,#1d7650 72%,#279666);box-shadow:0 5px 22px #0c3d2826}
+.brand{font-size:16px}.brand small{letter-spacing:.4px}
+.wrap{max-width:1320px;padding:22px}
+nav,.panel,.stat{border:1px solid #e1ebe4;box-shadow:var(--shadow)}
+nav{border-radius:18px;padding:12px}
+nav button{padding:10px 11px;transition:transform .18s,background .18s,color .18s}
+nav button:hover{transform:translateX(2px)}
+nav button.active{background:linear-gradient(90deg,#e2f5e9,#f0f8f2);box-shadow:inset 3px 0 #21865a}
+nav button .ico{width:32px;height:32px;background:#e9f5ed;border-radius:10px}
+.panel{border-radius:18px;padding:20px;transition:box-shadow .2s,transform .2s}
+.panel:hover{box-shadow:0 15px 36px rgba(22,66,43,.09)}
+.stats{gap:14px}
+.stat{position:relative;overflow:hidden;border-radius:17px;padding:17px 18px;min-height:116px;background:linear-gradient(145deg,#fff,#f7fbf8)}
+.stat:after{content:"";position:absolute;width:86px;height:86px;border-radius:50%;right:-24px;top:-25px;background:var(--tint,#e6f4eb)}
+.stat:before{content:attr(data-icon);position:absolute;right:15px;top:15px;font-size:25px;z-index:1}
+.stat:nth-child(1){--tint:#e3f5e9}.stat:nth-child(2){--tint:#e5efff}.stat:nth-child(3){--tint:#fff1d9}.stat:nth-child(4){--tint:#f2e9ff}
+.stat small{font-weight:650;letter-spacing:.15px}.stat strong{font-size:clamp(19px,2vw,25px);color:#164e36;position:relative;z-index:2}
+h1{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.5px;margin-bottom:18px}
+h2{letter-spacing:-.2px}
+button{background:linear-gradient(135deg,#176442,#21865a);box-shadow:0 4px 10px #17644220;transition:transform .16s,filter .16s,box-shadow .16s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 14px #17644226}
+button:active{transform:translateY(0)}
+button.secondary{background:#e8f3eb;color:#145b3d;box-shadow:none}
+button.danger{background:#b42318}
+input,select{border-color:#d9e6dd;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:#42a474;box-shadow:0 0 0 3px #42a47420}
+table{font-size:13.5px}th{background:#eff6f1;color:#315542;font-weight:750}td,th{padding:11px 12px}
+tbody tr:hover{background:#f8fbf9}
+.notice{border-radius:13px}
+.login{box-shadow:0 18px 55px #193c2518;border-radius:20px}
+.login .logo{background:linear-gradient(135deg,#10452f,#21865a)}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page:not(.hidden){animation:riseIn .28s ease both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.wrap{padding:12px}.panel{padding:15px}.stats{gap:9px}.stat{padding:13px;min-height:105px}nav{border-radius:15px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}nav button{font-size:13px;padding:9px}.wrap{padding:12px}.grid2{grid-template-columns:1fr}.top{padding:13px}.panel{padding:14px}}
+@media print{.top,nav,.no-print,button{display:none!important}.layout{display:block}.wrap{padding:0}.panel{border:0}.print-only{display:block!important}body{background:white}}
+
+.allocation-tab{min-width:120px}.allocation-tab.active{background:#174d35;color:#fff;border-color:#174d35}.allocation-tab.secondary{background:#eef3ef;color:#244b36}
+
+.dashboard-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.chart-bars{display:flex;align-items:flex-end;gap:10px;height:205px;padding:18px 8px 2px;border-bottom:1px solid var(--line);overflow-x:auto}.chart-bar{min-width:34px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}.chart-bar .bar{width:min(34px,80%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#39a975,#145b3d);position:relative}.chart-bar small{font-size:10px;color:var(--muted);white-space:nowrap}.chart-bar b{font-size:10px;color:#315542}.allocation-chart{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:18px;min-height:205px}.donut{width:142px;height:142px;border-radius:50%;position:relative;margin:auto;background:conic-gradient(#21865a 0deg 90deg,#6ba6e8 90deg 180deg,#e7b34d 180deg 270deg,#a88bd8 270deg 360deg)}.donut:after{content:'';position:absolute;inset:28px;background:white;border-radius:50%}.donut-center{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-weight:800;font-size:13px;text-align:center}.legend{display:grid;gap:10px}.legend-row{display:flex;justify-content:space-between;gap:8px;font-size:12px}.legend-row span:first-child:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;background:var(--c)}
+@media(max-width:850px){.dashboard-grid{grid-template-columns:1fr}.allocation-chart{grid-template-columns:125px 1fr}.donut{width:118px;height:118px}}
+
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login hidden">
+ <div class="logo"><div>🌿 UPPB KARYA MAKMUR</div><small>SISTEM ADMINISTRASI LELANG KARET</small></div>
+ <div id="setupInfo" class="notice hidden">Buat akun ADMIN pertama kali. Simpan username dan password dengan baik.</div>
+ <h2 id="loginTitle">Login Admin</h2>
+ <form id="loginForm">
+  <div class="field"><label>Username</label><input id="username" required autocomplete="username"></div>
+  <div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+  <div id="confirmWrap" class="field hidden"><label>Ulangi password</label><input id="confirmPassword" type="password"></div>
+  <button style="width:100%" id="loginSubmit">Masuk</button>
+ </form>
+ <p class="muted" style="margin-top:14px">Data disimpan di perangkat/browser ini. Lakukan backup secara berkala.</p>
+</div>
+<div id="app" class="hidden">
+<header class="top"><div class="brand">🌿 UPPB KARYA MAKMUR<small>Sistem Administrasi Lelang Karet</small></div><div class="row" style="flex:0;min-width:max-content"><span id="adminLabel" class="muted" style="color:#e1eee5">ADMIN</span><button class="secondary small" id="logoutBtn">Keluar</button></div></header>
+<div class="wrap"><div class="layout">
+<nav id="nav">
+<button data-page="dashboard" class="active"><span class="ico">📊</span>Dashboard</button>
+<button data-page="penimbang"><span class="ico">👥</span>Data Penimbang</button>
+<button data-page="periode"><span class="ico">⚖️</span>Periode & Harga</button>
+<button data-page="timbang"><span class="ico">🧺</span>Input Penimbangan</button>
+<button data-page="rekap"><span class="ico">📋</span>Rekap Penimbangan</button>
+<button data-page="pembayaran"><span class="ico">💵</span>Pembayaran</button>
+<button data-page="tabungan"><span class="ico">💰</span>Tabungan</button>
+<button data-page="thr"><span class="ico">🎁</span>THR Tahunan</button>
+<button data-page="fee"><span class="ico">🏘️</span>Alokasi Keuangan</button>
+<button data-page="akuntansi"><span class="ico">📚</span>Akuntansi</button>
+<button data-page="arsip"><span class="ico">🗄️</span>Arsip & Backup</button>
+<button data-page="pengesahan"><span class="ico">🛡️</span>Pengesahan & Audit</button>
+</nav>
+<main>
+<section id="page-dashboard" class="page">
+ <h1>Dashboard</h1><p class="muted" style="margin-top:-10px;margin-bottom:18px">Ringkasan aktivitas dan hasil lelang karet UPPB Karya Makmur.</p><div class="stats">
+ <div class="stat" data-icon="👥"><small>Jumlah Penimbang</small><strong id="sPenimbang">0</strong></div>
+ <div class="stat" data-icon="💹"><small>Harga Per Kg</small><strong id="sHarga">Rp0</strong></div>
+ <div class="stat" data-icon="⚖️"><small>Total Berat Periode</small><strong id="sKg">0 kg</strong></div>
+ <div class="stat" data-icon="💰"><small>Nilai Karet Periode</small><strong id="sNilai">Rp0</strong></div></div>
+ <div class="panel"><h2>Periode Aktif</h2><div id="activePeriod" class="muted">Belum ada periode.</div></div>
+ <div class="dashboard-grid">
+  <div class="panel"><div class="row"><h2 style="margin:0">Tren Penimbangan</h2><span class="pill">8 periode terakhir</span></div><div id="dashboardTrend" class="chart-bars"></div></div>
+  <div class="panel"><h2>Komposisi Alokasi Periode Aktif</h2><div id="dashboardAllocation" class="allocation-chart"></div></div>
+ </div>
+ <div class="panel"><div class="row"><h2 style="margin:0">Transaksi Terbaru</h2><input id="latestSearch" placeholder="Cari nama atau tanggal..." style="max-width:290px"></div><div id="latestTable" style="margin-top:12px"></div></div>
+</section>
+<section id="page-penimbang" class="page hidden">
+ <h1>Data Penimbang</h1><div class="panel"><h2>Tambah / Edit Penimbang</h2><form id="personForm"><input type="hidden" id="personId"><div class="row"><div class="field"><label>Nama penimbang</label><input id="personName" required placeholder="Nama lengkap"></div><div class="field" style="align-self:end"><button>Simpan Nama</button> <button type="button" class="secondary" id="cancelPerson">Batal</button></div></div></form></div>
+ <div class="panel"><div class="row"><h2>Daftar Penimbang</h2><input id="personSearch" placeholder="Cari nama..." style="max-width:260px"></div><div id="peopleTable"></div></div>
+ <div class="panel"><h2>Rekap Data Penimbang</h2><p class="muted">Rekap berat, nilai kotor, tabungan, dan pembayaran bersih. Pilih semua periode atau satu periode tertentu.</p><div class="grid2"><div class="field"><label>Periode rekap</label><select id="peopleReportPeriod"></select></div><div class="field" style="align-self:end"><button id="peopleReportPdf">Cetak / Simpan PDF</button> <button class="secondary" id="peopleReportExcel">Unduh Excel</button></div></div><div id="peopleReportTable"></div></div>
+</section>
+<section id="page-periode" class="page hidden">
+ <h1>Periode & Harga Lelang</h1><div class="notice">Harga dasar petani dan tarif alokasi (Fee Dusun, Fee Desa, Kas, serta bayaran pekerja) diatur satu kali untuk setiap periode. Tarif alokasi ditambahkan di atas harga dasar dan dihitung otomatis berdasarkan total kg. Struk petani hanya memakai harga dasar dikurangi tabungan.</div>
+ <div class="panel"><h2>Buat / Atur Periode</h2><form id="periodForm"><input type="hidden" id="periodId"><div class="grid2"><div class="field"><label>Tanggal lelang</label><input type="date" id="periodDate" required></div><div class="field"><label>Harga dasar untuk petani per kg (Rp)</label><input type="number" min="0" step="1" id="periodPrice" required></div><div class="field"><label>Fee Dusun per kg (Rp)</label><input type="number" min="0" step="1" id="periodFeeDusun" value="0"></div><div class="field"><label>Fee Desa per kg (Rp)</label><input type="number" min="0" step="1" id="periodFeeDesa" value="0"></div><div class="field"><label>Kas UPPB per kg (Rp)</label><input type="number" min="0" step="1" id="periodFeeKas" value="0"></div><div class="field"><label>Bayaran pekerja per kg (Rp)</label><input type="number" min="0" step="1" id="periodWorkerRate" value="0"></div></div><div class="panel" style="background:#f5f8f6"><small class="muted">Rincian harga per kg (otomatis)</small><div id="periodPriceBreakdown" class="muted">Harga dasar + seluruh alokasi</div></div><div class="field"><label>Keterangan (opsional)</label><input id="periodNote" placeholder="Contoh: Lelang minggu ke-2"></div><button>Simpan Periode</button> <button type="button" class="secondary" id="cancelPeriod">Batal</button></form></div>
+ <div class="panel"><h2>Riwayat Periode</h2><div id="periodTable"></div></div>
+</section>
+<section id="page-timbang" class="page hidden">
+ <h1>Input Penimbangan</h1><div class="panel"><div id="periodPrompt" class="notice"></div><form id="weightForm"><div class="grid2"><div class="field"><label>Nama penimbang</label><select id="weightPerson" required></select></div><div class="field"><label>Berat karet (kg)</label><input id="weightKg" type="number" min="0.01" step="0.01" required placeholder="Masukkan berat"></div></div><div class="panel" style="background:#f5f8f6"><small class="muted">Perhitungan otomatis</small><h2 id="weightTotal" style="color:var(--green);margin:6px 0">Rp0</h2><span id="weightFormula" class="muted">Pilih periode dan masukkan berat.</span></div><button id="saveWeight">Simpan Penimbangan</button></form></div>
+ <div class="panel"><h2>Total Penimbangan Periode Aktif</h2><p class="muted">Akumulasi seluruh transaksi penimbangan pada periode lelang yang sedang aktif.</p><div id="weightPeriodSummary"></div></div>
+ <div class="panel"><h2>Rekap Penimbangan Bulanan</h2><div id="weightMonthlySummary"></div></div>
+ <div class="panel"><h2>Rekap Penimbangan Tahunan</h2><div id="weightYearlySummary"></div></div>
+</section>
+<section id="page-rekap" class="page hidden">
+ <h1>Rekap Penimbangan</h1><div class="panel"><div class="grid2"><div class="field"><label>Filter periode</label><select id="filterPeriod"></select></div><div class="field"><label>Filter nama</label><select id="filterPerson"></select></div></div><div class="row no-print"><button id="printRekap">Cetak / Simpan PDF</button><button class="secondary" id="exportXlsx">📥 Unduh Excel (.xlsx)</button></div><div id="recapSummary" style="margin:14px 0"></div><div id="recapTable"></div></div>
+</section>
+<section id="page-pembayaran" class="page hidden">
+ <h1>Rekap Pembayaran Penimbang</h1>
+ <div class="notice">Sistem A: seluruh penimbangan seorang penimbang dalam satu periode digabung menjadi satu pembayaran dan satu struk. Tabungan periode tersebut dipotong satu kali.</div>
+ <div class="panel">
+  <div class="field"><label>Periode lelang</label><select id="paymentPeriod"></select></div>
+  <div id="paymentSummary" style="margin:12px 0"></div>
+  <div id="paymentTable"></div>
+ </div>
+</section>
+<section id="page-tabungan" class="page hidden">
+ <h1>Tabungan Penimbang</h1><div class="notice" id="savingPeriodInfo">Nominal tabungan diinput satu kali untuk setiap penimbang pada setiap periode lelang.</div><div class="panel"><h2>Input Tabungan Per Periode</h2><form id="savingForm"><input type="hidden" id="savingId"><div id="savingEditInfo" class="notice hidden" style="margin-bottom:12px">Mode edit tabungan. Periode dan penimbang tidak diubah; perbaiki nominal atau catatan.</div><div class="grid2"><div class="field"><label>Periode lelang</label><input id="savingPeriod" readonly></div><div class="field"><label>Nama penimbang</label><select id="savingPerson" required></select></div><div class="field"><label>Nominal tabungan (Rp)</label><input type="number" id="savingAmount" min="1" step="1" required placeholder="Masukkan nominal tetap"></div><div class="field"><label>Catatan (opsional)</label><input id="savingNote"></div></div><button id="savingSubmit">Simpan Tabungan</button> <button type="button" class="secondary hidden" id="cancelSavingEdit">Batal Edit</button></form></div><div class="panel"><div class="row"><h2 style="margin:0">Rekap Tabungan</h2><button class="secondary no-print" id="exportSavingXlsx" style="max-width:220px">📥 Unduh Excel</button></div><div id="savingTable" style="margin-top:12px"></div></div>
+</section>
+<section id="page-thr" class="page hidden">
+ <h1>THR Tahunan</h1><div class="panel"><div class="grid2"><div class="field"><label>Tahun</label><select id="thrYear"></select></div><div class="field"><label>Tarif THR per kg (Rp)</label><input id="thrRate" type="number" min="0" value="100"></div></div><p class="muted">Rumus: total berat karet penimbang selama satu tahun × tarif THR per kg. Tarif tersimpan di perangkat.</p><button id="calcThr">Hitung THR</button> <button class="secondary" id="printThr">Cetak / Simpan PDF</button><p class="muted">Gunakan tombol Struk pada setiap baris untuk mencetak bukti THR individual.</p><div id="thrTable" style="margin-top:15px"></div></div></section>
+<section id="page-fee" class="page hidden">
+ <h1>Alokasi Keuangan</h1>
+ <div class="notice">Tarif Fee Dusun, Fee Desa, Kas UPPB, dan bayaran pekerja hanya diinput di menu Periode & Harga. Semua rekap dihitung otomatis dari total kg pada periode terkait. Nilai rekap tidak diedit langsung agar tidak berbeda dari data penimbangan; jika ada koreksi, gunakan aksi Edit Sumber untuk mengubah periode yang belum dikunci.</div>
+ <div class="panel">
+  <h2>Submenu Rekap</h2>
+  <div class="row no-print" id="allocationTabs" style="gap:8px;flex-wrap:wrap">
+   <button type="button" class="allocation-tab active" data-kind="dusun">Fee Dusun</button>
+   <button type="button" class="allocation-tab secondary" data-kind="desa">Fee Desa</button>
+   <button type="button" class="allocation-tab secondary" data-kind="kas">Kas UPPB</button>
+   <button type="button" class="allocation-tab secondary" data-kind="worker">Bayaran Pekerja</button>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="field"><label>Jenis rekap</label><select id="allocationRange"><option value="period">Satu Periode</option><option value="month">Satu Bulan</option><option value="year">Satu Tahun</option><option value="all">Semua Data</option></select></div>
+   <div class="field"><label>Pilih periode / bulan / tahun</label><select id="allocationFilter"></select></div>
+  </div>
+  <div id="allocationSummary" style="margin-top:12px"></div>
+  <div id="allocationReport" style="margin-top:12px"></div>
+  <div class="row no-print" style="margin-top:14px">
+   <button type="button" id="editAllocationSource" class="secondary">✏️ Edit Sumber / Periode</button>
+   <button type="button" id="saveAllocationReport">💾 Simpan Rekap</button>
+   <button type="button" id="printAllocationReport">🖨️ Cetak / PDF</button>
+   <button type="button" id="exportAllocationReport" class="secondary">📊 Unduh Excel</button>
+  </div>
+ </div>
+ <div class="panel" id="workerRosterPanel" style="display:none">
+  <h2>Daftar Pekerja Per Periode</h2><p class="muted">Masukkan nama pekerja untuk periode yang dipilih. Total dana pekerja dihitung dari total kg × tarif pekerja/kg, lalu dibagi rata. Nama pekerja dapat ditambah atau dihapus selama periode belum dikunci.</p>
+  <div class="grid2"><div class="field"><label>Pilih periode pekerja</label><select id="workerRosterPeriod"></select></div><div class="field"><label>Nama pekerja</label><input id="workerRosterName" placeholder="Masukkan nama pekerja"></div></div>
+  <button type="button" id="addWorkerName">Tambah Pekerja</button><div id="workerRosterList" style="margin-top:12px"></div><div id="workerPoolSummary" style="margin-top:12px"></div>
+ </div>
+ <div class="panel"><h2>Rekap yang Disimpan</h2><p class="muted">Simpan rekap sebagai snapshot agar dapat dibuka kembali meskipun data operasional berikutnya bertambah. Snapshot tidak mengubah angka sumber.</p><div id="savedAllocationReports"></div></div>
+</section>
+
+<section id="page-akuntansi" class="page hidden">
+ <h1>Laporan Keuangan Otomatis</h1>
+ <div class="notice"><b>Terhubung langsung dengan data operasional.</b> Laporan ini dibentuk otomatis dari penimbangan, harga lelang, tabungan/potongan, tarif Fee Dusun, Fee Desa, Kas UPPB, dan pembayaran pekerja. Tidak ada input transaksi ulang di menu Akuntansi. Setiap data sumber yang bertambah atau dikoreksi akan memperbarui laporan periode, bulanan, dan tahunan secara otomatis. Struk petani hanya menghitung berat × harga dasar dikurangi tabungan. Fee dan bayaran pekerja ditambahkan di atas harga dasar sebagai alokasi terpisah sehingga total nilai dan seluruh alokasi dapat direkonsiliasi.</div>
+ <div class="panel"><h2>Filter Laporan</h2><div class="grid2"><div class="field"><label>Jenis laporan</label><select id="ledgerRange"><option value="period">Per Periode Timbang</option><option value="month">Per Bulan</option><option value="year">Per Tahun</option><option value="all">Semua Periode</option></select></div><div class="field"><label>Pilih periode / bulan / tahun</label><select id="ledgerFilter"></select></div></div><div id="ledgerSummary"></div><div id="ledgerReport"></div><div class="row no-print"><button id="printLedger">Cetak / Simpan PDF</button><button class="secondary" id="exportLedger">Unduh Excel</button></div></div>
+ <div class="panel"><h2>Jurnal Umum Otomatis (Debit & Kredit)</h2><div id="journalTable"></div><div id="journalBalance" class="notice" style="margin-top:12px"></div><p class="muted">Jurnal ini mencatat nilai hak petani, tabungan, fee, kas, dan kewajiban pembayaran pekerja secara berpasangan. Saldo kas/bank aktual dan status pembayaran perlu dicatat terpisah sebelum laporan posisi kas riil dapat dinyatakan.</p></div>
+</section>
+<section id="page-arsip" class="page hidden">
+ <h1>Arsip & Backup Data</h1>
+ <div class="panel"><h2>Arsip Periode Lelang</h2><p class="muted">Arsipkan periode melalui menu Periode & Harga. Setiap periode dapat diekspor sebagai paket tersendiri yang berisi data penimbang terkait, periode dan harga, seluruh transaksi penimbangan, tabungan, serta pembayaran pekerja pada tanggal periode tersebut. Data THR dihitung kembali dari riwayat penimbangan saat dipulihkan.</p><div id="archiveTable"></div></div>
+ <div class="panel"><h2>Ringkasan Seluruh Data</h2><p class="muted">Jumlah data yang akan ikut dalam backup lengkap. Rekap penimbangan, pembayaran, dan THR dibentuk kembali otomatis dari data sumber saat dipulihkan.</p><div id="backupSummary" class="stats"></div></div>
+ <div class="panel"><h2>Backup Lengkap Semua Periode</h2><p>Ekspor satu file JSON yang memuat seluruh data aplikasi: data penimbang, periode, harga dasar dan tarif alokasi per kg, input penimbangan, tabungan, tarif THR tahunan, arsip pembayaran pekerja lama, riwayat audit, identitas pengesah, dan snapshot dokumen final. File ini dapat digunakan untuk memulihkan seluruh menu seperti semula.</p><button id="backupBtn">⬇️ Ekspor Backup Lengkap</button></div>
+ <div class="panel"><h2>Ekspor Arsip Satu Periode</h2><p class="muted">Pilih periode untuk mengunduh paket arsip khusus periode tersebut. Impor paket periode akan menggabungkan data periode ke database yang sedang digunakan tanpa menghapus periode lain.</p><div class="grid2"><div class="field"><label>Pilih periode</label><select id="archiveExportPeriod"></select></div><div class="field" style="align-self:end"><button id="exportPeriodBackup" style="width:100%">📦 Ekspor Data Periode</button></div></div></div>
+ <div class="panel"><h2>Impor / Pulihkan Data</h2><p class="muted">File backup lengkap akan mengganti seluruh data yang ada. Paket arsip satu periode akan digabungkan dengan data yang ada. Sebelum proses pemulihan, aplikasi otomatis mengunduh backup kondisi saat ini.</p><div class="field"><label>Pilih file backup atau arsip (.json)</label><input type="file" id="restoreFile" accept=".json,application/json"></div><button id="restoreBtn" class="secondary">⬆️ Impor / Pulihkan Data</button></div>
+ <div class="notice">Penting: file JSON adalah file pemulihan utama karena menjaga hubungan antar-data. Simpan backup di HP, laptop, atau Google Drive. Jangan menghapus data browser sebelum memastikan file backup berhasil diunduh dan tersimpan.</div>
+</section>
+<section id="page-pengesahan" class="page hidden">
+ <h1>Pengesahan, Keaslian & Audit</h1>
+ <div class="notice"><b>Standar dokumen UPPB Karya Makmur.</b> Laporan final diberi nomor dokumen, identitas pengesah, waktu pengesahan, dan sidik digital SHA-256. Hash membantu mendeteksi perubahan isi; pengesahan organisasi tetap berdasarkan kewenangan pengurus dan tanda tangan yang sah.</div>
+ <div class="panel"><h2>Identitas Pengurus Pengesah</h2><p class="muted">Kelola nama pengurus yang berwenang. Gunakan aksi Edit jika terjadi pergantian pengurus. Perubahan identitas berlaku untuk pengesahan berikutnya; dokumen yang sudah disahkan tetap menyimpan nama pengurus pada saat pengesahan.</p>
+ <div class="row"><button id="editSignatories" class="secondary">✏️ Edit Pengurus</button><button id="saveSignatories" class="hidden">Simpan Perubahan</button><button id="cancelSignatories" class="secondary hidden">Batal</button></div>
+ <div class="grid2"><div class="field"><label>Ketua UPPB (Pengesah Utama)</label><input id="signChair" placeholder="Nama Ketua" readonly></div><div class="field"><label>Bendahara (Pemeriksa Keuangan)</label><input id="signTreasurer" placeholder="Nama Bendahara" readonly></div><div class="field"><label>Sekretaris (Pemeriksa Administrasi)</label><input id="signSecretary" placeholder="Nama Sekretaris" readonly></div></div><div id="governanceStatus" class="muted"></div></div>
+ <div class="panel"><h2>Verifikasi Keaslian Arsip</h2><p class="muted">Masukkan kode hash SHA-256 yang tercetak pada sertifikat untuk mencocokkan dengan arsip final di perangkat ini.</p><div class="field"><label>Kode hash SHA-256</label><input id="verifyHash" placeholder="Tempel kode hash SHA-256"></div><button id="verifyHashBtn">Verifikasi Dokumen</button><div id="verifyResult" style="margin-top:12px"></div></div>
+ <div class="panel"><h2>Riwayat Aktivitas Sistem</h2><p class="muted">Catatan aktivitas dibuat otomatis saat data disimpan. Riwayat ikut dalam backup. Ini adalah jejak audit pada aplikasi/perangkat, bukan layanan pencatatan server independen.</p><div id="auditTable"></div></div>
+</section>
+</main></div></div>
+</div>
+<script>
+const KEY='uppb_karya_makmur_v1', AUTH='uppb_karya_makmur_auth';
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const rupiah=n=>'Rp'+(Number(n)||0).toLocaleString('id-ID',{maximumFractionDigits:0});
+const num=n=>(Number(n)||0).toLocaleString('id-ID',{maximumFractionDigits:2});
+let db=load();db.feeRates??={};db.ledger??=[];db.auditTrail??=[];db.governance??={chair:'',treasurer:'',secretary:''};db.savedReports??=[];
+db.periods=(db.periods||[]).map(p=>{let legacy=db.feeRates?.[String(p.date||'').slice(0,4)]||{};return {...p,feeDusunRate:p.feeDusunRate??Number(legacy.dusun||0),feeDesaRate:p.feeDesaRate??Number(legacy.desa||0),feeKasRate:p.feeKasRate??Number(legacy.kas||0),workerRate:p.workerRate??0}});
+function blank(){return {schemaVersion:5,people:[],periods:[],weights:[],savings:[],workers:[],thrRate:100,feeRates:{},ledger:[],auditTrail:[],governance:{chair:'',treasurer:'',secretary:''},savedReports:[]}}
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+let lastSavedState=JSON.stringify(db);
+function save(){try{let collections=['people','periods','weights','savings','workers','ledger','feeRates','thrRate','savedReports'];let now=JSON.stringify(db);if(now!==lastSavedState){let before=JSON.parse(lastSavedState||'{}'),changed=collections.filter(k=>JSON.stringify(before[k]??null)!==JSON.stringify(db[k]??null));if(changed.length){db.auditTrail??=[];db.auditTrail.push({id:id(),at:new Date().toISOString(),actor:(()=>{try{return JSON.parse(localStorage.getItem(AUTH)||'{}').u||'ADMIN'}catch(e){return 'ADMIN'}})(),action:'PERUBAHAN DATA',details:changed.join(', '),counts:changed.map(k=>k+': '+(Array.isArray(db[k])?db[k].length:'diperbarui')).join(' | ')});if(db.auditTrail.length>5000)db.auditTrail=db.auditTrail.slice(-5000)}}localStorage.setItem(KEY,JSON.stringify(db));lastSavedState=JSON.stringify(db);renderAll()}catch(e){alert('Data gagal disimpan ke penyimpanan browser. Segera unduh backup dan kosongkan ruang penyimpanan. Detail: '+(e?.message||e))}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function activePeriod(){return db.periods.filter(p=>p.status==='open'||!p.status).slice().sort((a,b)=>b.date.localeCompare(a.date))[0]}
+function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));renderAll()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function authInit(){const a=localStorage.getItem(AUTH);$('loginScreen').classList.remove('hidden');$('app').classList.add('hidden');if(!a){$('setupInfo').classList.remove('hidden');$('confirmWrap').classList.remove('hidden');$('loginTitle').textContent='Buat Akun Admin';$('loginSubmit').textContent='Buat Akun & Masuk'}else{$('setupInfo').classList.add('hidden');$('confirmWrap').classList.add('hidden');$('loginTitle').textContent='Login Admin';$('loginSubmit').textContent='Masuk'}}
+$('loginForm').onsubmit=e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;if(!localStorage.getItem(AUTH)){if(p.length<6)return alert('Password minimal 6 karakter.');if(p!==$('confirmPassword').value)return alert('Konfirmasi password tidak sama.');localStorage.setItem(AUTH,JSON.stringify({u,p}));loginOK()}else{const a=JSON.parse(localStorage.getItem(AUTH));if(u===a.u&&p===a.p)loginOK();else alert('Username atau password salah.')}};
+function loginOK(){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('adminLabel').textContent='ADMIN';$('periodDate').value=today();updatePeriodPriceBreakdown();renderAll()}
+$('logoutBtn').onclick=()=>{ $('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginForm').reset();authInit()};authInit();
+$('personForm').onsubmit=e=>{e.preventDefault();let pid=$('personId').value,n=$('personName').value.trim();if(db.people.some(p=>p.name.toLowerCase()===n.toLowerCase()&&p.id!==pid))return alert('Nama penimbang sudah terdaftar.');if(pid){db.people=db.people.map(p=>p.id===pid?{...p,name:n}:p)}else db.people.push({id:id(),name:n});$('personForm').reset();$('personId').value='';save()};
+$('cancelPerson').onclick=()=>{$('personForm').reset();$('personId').value=''};
+function editPerson(pid){let p=db.people.find(x=>x.id===pid);$('personId').value=p.id;$('personName').value=p.name;page('penimbang')}
+function deletePerson(pid){if(!confirm('Hapus nama penimbang? Riwayat transaksi lama tetap tersimpan.'))return;db.people=db.people.filter(p=>p.id!==pid);save()}
+$('personSearch').oninput=renderPeople;
+function periodAddOnRate(p){return (Number(p?.feeDusunRate)||0)+(Number(p?.feeDesaRate)||0)+(Number(p?.feeKasRate)||0)+(Number(p?.workerRate)||0)}
+function updatePeriodPriceBreakdown(){let base=Number($('periodPrice')?.value)||0,d=Number($('periodFeeDusun')?.value)||0,e=Number($('periodFeeDesa')?.value)||0,k=Number($('periodFeeKas')?.value)||0,w=Number($('periodWorkerRate')?.value)||0;if($('periodPriceBreakdown'))$('periodPriceBreakdown').innerHTML=`Harga petani <b>${rupiah(base)}/kg</b> + Fee Dusun ${rupiah(d)} + Fee Desa ${rupiah(e)} + Kas ${rupiah(k)} + Pekerja ${rupiah(w)} = <b>${rupiah(base+d+e+k+w)}/kg</b> total kebutuhan lelang.`}
+['periodPrice','periodFeeDusun','periodFeeDesa','periodFeeKas','periodWorkerRate'].forEach(k=>$(k)?.addEventListener('input',updatePeriodPriceBreakdown));
+$('periodForm').onsubmit=e=>{e.preventDefault();let pid=$('periodId').value,old=pid?db.periods.find(p=>p.id===pid):null;if(old?.status==='archived'||old?.status==='finalized'||old?.officialHash)return alert('Periode final/arsip sudah dikunci dan tidak dapat diubah.');if(old&&db.weights.some(w=>w.periodId===pid)&&(Number(old.price)!==Number($('periodPrice').value)||old.date!==$('periodDate').value))return alert('Tanggal dan harga dasar periode tidak dapat diubah karena sudah memiliki penimbangan. Buat periode baru untuk perubahan tersebut.');let obj={...(old||{}),id:pid||id(),date:$('periodDate').value,price:Number($('periodPrice').value),feeDusunRate:Number($('periodFeeDusun').value)||0,feeDesaRate:Number($('periodFeeDesa').value)||0,feeKasRate:Number($('periodFeeKas').value)||0,workerRate:Number($('periodWorkerRate').value)||0,note:$('periodNote').value.trim(),status:old?.status||'open'};if(pid)db.periods=db.periods.map(p=>p.id===pid?obj:p);else db.periods.push(obj);$('periodForm').reset();$('periodId').value='';$('periodDate').value=today();['periodFeeDusun','periodFeeDesa','periodFeeKas','periodWorkerRate'].forEach(k=>$(k).value=0);updatePeriodPriceBreakdown();save()};
+$('cancelPeriod').onclick=()=>{$('periodForm').reset();$('periodId').value='';$('periodDate').value=today();['periodFeeDusun','periodFeeDesa','periodFeeKas','periodWorkerRate'].forEach(k=>$(k).value=0);updatePeriodPriceBreakdown()};
+function editPeriod(pid){let p=db.periods.find(x=>x.id===pid);if(!p)return;if(p.status==='archived'||p.status==='finalized'||p.officialHash)return alert('Periode sudah final/diarsipkan dan dikunci.');$('periodId').value=p.id;$('periodDate').value=p.date;$('periodPrice').value=p.price;$('periodFeeDusun').value=Number(p.feeDusunRate)||0;$('periodFeeDesa').value=Number(p.feeDesaRate)||0;$('periodFeeKas').value=Number(p.feeKasRate)||0;$('periodWorkerRate').value=Number(p.workerRate)||0;$('periodNote').value=p.note||'';updatePeriodPriceBreakdown();page('periode')}
+function deletePeriod(pid){if(db.weights.some(w=>w.periodId===pid)||db.savings.some(x=>x.periodId===pid))return alert('Periode sudah memiliki transaksi atau tabungan dan tidak dapat dihapus. Arsipkan periode jika sudah selesai.');if(confirm('Hapus periode ini?')){db.periods=db.periods.filter(p=>p.id!==pid);save()}}
+function toggleArchivePeriod(pid){let p=db.periods.find(x=>x.id===pid);if(!p)return;if(p.officialHash)return alert('Periode yang telah disahkan tidak dapat dibuka kembali melalui menu biasa. Buat berita acara koreksi bila diperlukan.');if(p.status==='archived'){if(!confirm('Buka kembali periode ini? Periode akan dapat menerima perubahan lagi.'))return;p.status='open'}else{if(!confirm('Arsipkan periode ini? Periode akan dikunci dari perubahan dan penimbangan baru.'))return;p.status='archived';p.archivedAt=new Date().toISOString()}save()}
+$('weightKg').oninput=updateWeightTotal;
+$('weightForm').onsubmit=e=>{e.preventDefault();let p=activePeriod(),person=db.people.find(x=>x.id===$('weightPerson').value),kg=Number($('weightKg').value);if(!p)return alert('Buat periode lelang terlebih dahulu.');if(!person)return alert('Pilih nama penimbang.');if(!(kg>0))return alert('Berat harus lebih dari nol.');let w={id:id(),no:'TRX-'+Date.now(),periodId:p.id,personId:person.id,personName:person.name,kg,price:p.price,total:kg*p.price,created:new Date().toISOString()};db.weights.push(w);$('weightKg').value='';save();alert('Penimbangan berhasil disimpan.');};
+function updateWeightTotal(){let p=activePeriod(),kg=Number($('weightKg').value)||0,price=p?.price||0;$('weightTotal').textContent=rupiah(kg*price);$('weightFormula').textContent=`${num(kg)} kg × ${rupiah(price)} per kg`}
+function renderPeople(){let q=($('personSearch').value||'').toLowerCase(),a=db.people.filter(p=>p.name.toLowerCase().includes(q)).sort((x,y)=>x.name.localeCompare(y.name,'id'));$('peopleTable').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>No</th><th>Nama Penimbang</th><th>Aksi</th></tr></thead><tbody>${a.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td><button class="small secondary" onclick="editPerson('${p.id}')">Edit</button> <button class="small danger" onclick="deletePerson('${p.id}')">Hapus</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Belum ada nama penimbang.</p>'}
+function renderPeriods(){$('periodTable').innerHTML=db.periods.length?`<div class="tablewrap"><table><tr><th>Tanggal</th><th>Harga Dasar/kg</th><th>Total + Alokasi/kg</th><th>Keterangan</th><th>Status</th><th>Rekap</th><th>Aksi</th></tr>${db.periods.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr><td>${esc(p.date)}</td><td>${rupiah(p.price)}</td><td>${rupiah(Number(p.price||0)+periodAddOnRate(p))}</td><td>${esc(p.note||'-')}</td><td>${p.status==='archived'?'Diarsipkan':'Terbuka'}</td><td><button class="small secondary" onclick="openPeriodRecap('${p.id}')">Lihat Rekap</button></td><td>${p.status==='archived'?`<button class="small secondary" onclick="toggleArchivePeriod('${p.id}')">Buka</button>`:`<button class="small secondary" onclick="editPeriod('${p.id}')">Edit</button> <button class="small" onclick="toggleArchivePeriod('${p.id}')">Arsipkan</button>`} <button class="small danger" onclick="deletePeriod('${p.id}')">Hapus</button></td></tr>`).join('')}</table></div>`:'<p class="muted">Belum ada periode.</p>'}
+function fillSelect(el,items,first){let old=el.value;el.innerHTML=(first?`<option value="">${first}</option>`:'')+items.map(x=>`<option value="${x.value}">${esc(x.label)}</option>`).join('');if(items.some(x=>x.value===old))el.value=old}
+function renderSelectors(){let people=db.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'id')).map(p=>({value:p.id,label:p.name})),periodOptions=db.periods.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>({value:p.id,label:p.date+' - '+rupiah(p.price)+(p.status==='archived'?' (Arsip)':'')}));fillSelect($('weightPerson'),people,'Pilih penimbang');fillSelect($('savingPerson'),people,'Pilih penimbang');fillSelect($('filterPerson'),people,'Semua penimbang');fillSelect($('filterPeriod'),periodOptions,'Semua periode');fillSelect($('peopleReportPeriod'),periodOptions,'Semua periode');fillSelect($('paymentPeriod'),periodOptions,'Pilih periode');if(!$('paymentPeriod').value){let p=activePeriod()||db.periods.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];if(p)$('paymentPeriod').value=p.id}}
+function renderDashboard(){
+ let p=activePeriod(),ws=p?db.weights.filter(w=>w.periodId===p.id):[],kg=ws.reduce((s,w)=>s+(Number(w.kg)||0),0),val=ws.reduce((s,w)=>s+(Number(w.total)||0),0);
+ $('sPenimbang').textContent=db.people.length;$('sHarga').textContent=p?rupiah(p.price):'Rp0';$('sKg').textContent=num(kg)+' kg';$('sNilai').textContent=rupiah(val);
+ $('activePeriod').innerHTML=p?`<b>${esc(p.date)}</b> · Harga petani ${rupiah(p.price)}/kg · ${esc(p.note||'Lelang mingguan')} <span class="pill">${p.status==='archived'?'Diarsipkan':'Aktif'}</span>`:'Belum ada periode. Buat periode dan harga terlebih dahulu.';
+ let trend=db.periods.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(-8).map(q=>{let qws=db.weights.filter(w=>w.periodId===q.id);return {date:q.date,kg:qws.reduce((a,w)=>a+(Number(w.kg)||0),0)}}),max=Math.max(1,...trend.map(x=>x.kg));
+ $('dashboardTrend').innerHTML=trend.length?trend.map(x=>`<div class="chart-bar" title="${esc(x.date)}: ${num(x.kg)} kg"><b>${num(x.kg)}</b><div class="bar" style="height:${Math.max(3,x.kg/max*125)}px"></div><small>${esc(x.date.slice(5))}</small></div>`).join(''):'<p class="muted">Grafik akan tampil setelah ada penimbangan.</p>';
+ let alloc=p?feeTotalsForPeriod(p.id):{dusun:0,desa:0,kas:0,worker:0},items=[['Fee Dusun',alloc.dusun,'#21865a'],['Fee Desa',alloc.desa,'#6ba6e8'],['Kas UPPB',alloc.kas,'#e7b34d'],['Pekerja',alloc.worker,'#a88bd8']],sum=items.reduce((a,x)=>a+x[1],0),deg=0,parts=items.map(x=>{let start=deg;deg+=sum?x[1]/sum*360:90;return `${x[2]} ${start}deg ${deg}deg`});
+ $('dashboardAllocation').innerHTML=p?`<div class="donut" style="background:conic-gradient(${parts.join(',')})"><div class="donut-center">${rupiah(sum)}<br><small>Total</small></div></div><div class="legend">${items.map(x=>`<div class="legend-row"><span style="--c:${x[2]}">${x[0]}</span><b>${rupiah(x[1])}</b></div>`).join('')}</div>`:'<p class="muted">Belum ada alokasi untuk ditampilkan.</p>';
+ renderLatest()
+}
+function renderWeightReports(){
+ let p=activePeriod(),periodWeights=p?db.weights.filter(w=>w.periodId===p.id):[];
+ let periodKg=periodWeights.reduce((s,w)=>s+(Number(w.kg)||0),0),periodValue=periodWeights.reduce((s,w)=>s+(Number(w.total)||0),0);
+ $('weightPeriodSummary').innerHTML=p?`<div class="stats"><div class="stat"><small>Periode</small><strong style="font-size:17px">${esc(p.date)}</strong></div><div class="stat"><small>Jumlah Penimbangan</small><strong>${periodWeights.length}</strong></div><div class="stat"><small>Total Berat</small><strong>${num(periodKg)} kg</strong></div><div class="stat"><small>Total Nilai Karet</small><strong>${rupiah(periodValue)}</strong></div></div>`:'<p class="muted">Belum ada periode aktif.</p>';
+ const groups={month:new Map(),year:new Map()};
+ db.weights.forEach(w=>{let date=db.periods.find(x=>x.id===w.periodId)?.date||'';if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let keys=[date.slice(0,7),date.slice(0,4)];[...keys].forEach((key,i)=>{let map=i===0?groups.month:groups.year;if(!map.has(key))map.set(key,{count:0,kg:0,value:0,people:new Set()});let g=map.get(key);g.count++;g.kg+=Number(w.kg)||0;g.value+=Number(w.total)||0;g.people.add(w.personId||w.personName)})});
+ const monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ let monthRows=[...groups.month.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([k,g])=>[monthNames[Number(k.slice(5,7))-1]+' '+k.slice(0,4),g.count,num(g.kg)+' kg',rupiah(g.value),g.people.size]);
+ let yearRows=[...groups.year.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([k,g])=>[k,g.count,num(g.kg)+' kg',rupiah(g.value),g.people.size]);
+ $('weightMonthlySummary').innerHTML=monthRows.length?table(['Bulan','Jumlah Transaksi','Total Berat','Total Nilai Karet','Jumlah Penimbang'],monthRows):'<p class="muted">Belum ada data penimbangan bulanan.</p>';
+ $('weightYearlySummary').innerHTML=yearRows.length?table(['Tahun','Jumlah Transaksi','Total Berat','Total Nilai Karet','Jumlah Penimbang'],yearRows):'<p class="muted">Belum ada data penimbangan tahunan.</p>';
+}
+function renderLatest(){let q=($('latestSearch')?.value||'').trim().toLowerCase(),latest=db.weights.slice().reverse().filter(w=>{let d=db.periods.find(p=>p.id===w.periodId)?.date||'';return !q||w.personName.toLowerCase().includes(q)||d.includes(q)||String(w.no||'').toLowerCase().includes(q)}).slice(0,10);$('latestTable').innerHTML=latest.length?table(['Tanggal','Nama','Berat','Total'],latest.map(w=>{let pp=db.periods.find(p=>p.id===w.periodId);return [pp?.date||'-',esc(w.personName),num(w.kg)+' kg',rupiah(w.total)]})):'<p class="muted">Tidak ada transaksi yang cocok.</p>'}
+$('latestSearch').oninput=renderLatest;
+function table(head,rows){return `<div class="tablewrap"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function renderRecap(){
+ let pid=$('filterPeriod').value,person=$('filterPerson').value,ws=db.weights.filter(w=>(!pid||w.periodId===pid)&&(!person||w.personId===person));
+ let kg=ws.reduce((sum,w)=>sum+(Number(w.kg)||0),0),val=ws.reduce((sum,w)=>sum+(Number(w.total)||0),0);
+ let periods=pid?db.periods.filter(p=>p.id===pid):db.periods,settlements=periods.flatMap(p=>paymentRows(p.id)).filter(r=>!person||String(r.personId)===String(person));
+ let gross=settlements.reduce((sum,r)=>sum+r.gross,0),saving=settlements.reduce((sum,r)=>sum+r.saving,0),net=settlements.reduce((sum,r)=>sum+r.net,0);
+ $('recapSummary').innerHTML=`<b>${ws.length} transaksi</b> · Total berat <b>${num(kg)} kg</b> · Nilai kotor <b>${rupiah(val)}</b><hr><b>Rekap pembayaran:</b> Kotor ${rupiah(gross)} · Potongan tabungan ${rupiah(saving)} · <b>Pembayaran bersih ${rupiah(net)}</b><p class="muted">Potongan tabungan diambil satu kali per penimbang pada setiap periode.</p>`;
+ let detail=ws.length?table(['Tanggal','Nama','Berat','Harga/kg','Total'],ws.map(w=>[db.periods.find(p=>p.id===w.periodId)?.date||'-',esc(w.personName),num(w.kg)+' kg',rupiah(w.price),rupiah(w.total)])):'<p class="muted">Tidak ada transaksi untuk filter ini.</p>';
+ let pay=settlements.length?table(['Periode','Penimbang','Berat','Kotor','Tabungan','Bersih'],settlements.map(r=>[db.periods.find(p=>p.id===r.weights[0]?.periodId)?.date||'-',esc(r.name),num(r.kg)+' kg',rupiah(r.gross),rupiah(r.saving),rupiah(r.net)])):'';
+ $('recapTable').innerHTML='<h3>Rincian Penimbangan</h3>'+detail+'<h3 style="margin-top:18px">Rekap Pembayaran Setelah Potongan Tabungan</h3>'+pay;
+}
+$('filterPeriod').onchange=renderRecap;$('filterPerson').onchange=renderRecap;
+$('savingPerson').onchange=()=>{let p=activePeriod(),pid=$('savingPerson').value,exists=p&&db.savings.some(s=>s.periodId===p.id&&s.personId===pid);if(!$('savingId').value){$('savingAmount').disabled=!!exists;$('savingAmount').placeholder=exists?'Sudah diinput pada periode ini':'Masukkan nominal tetap';if(exists)$('savingAmount').value='';}};
+$('savingForm').onsubmit=e=>{
+ e.preventDefault();
+ let sid=$('savingId').value,amount=Number($('savingAmount').value),note=$('savingNote').value;
+ if(!(amount>0))return alert('Nominal tabungan harus lebih dari nol.');
+ if(sid){
+  let existing=db.savings.find(x=>x.id===sid);if(!existing)return alert('Data tabungan tidak ditemukan.');let ep=db.periods.find(p=>p.id===existing.periodId);if(ep&&(ep.status==='archived'||ep.status==='finalized'))return alert('Periode final/arsip terkunci. Koreksi harus melalui berita acara koreksi terpisah.');
+  existing.amount=amount;existing.note=note;existing.editedAt=new Date().toISOString();
+  cancelSavingEdit();save();alert('Tabungan berhasil diperbarui. Potongan pembayaran akan mengikuti nominal terbaru.');return;
+ }
+ let p=activePeriod(),person=db.people.find(x=>x.id===$('savingPerson').value);
+ if(!p)return alert('Buat periode dan harga lelang terlebih dahulu.');
+ if(!person)return alert('Pilih penimbang.');
+ if(db.savings.some(s=>s.periodId===p.id&&s.personId===person.id))return alert('Tabungan untuk penimbang ini sudah diinput pada periode lelang tersebut.');
+ db.savings.push({id:id(),periodId:p.id,personId:person.id,personName:person.name,date:p.date,type:'setor',amount,note});
+ $('savingForm').reset();$('savingAmount').disabled=false;$('savingAmount').placeholder='Masukkan nominal tetap';save();alert('Tabungan berhasil dicatat satu kali untuk periode ini.');
+};
+function editSaving(sid){
+ let x=db.savings.find(s=>s.id===sid);if(!x)return alert('Data tabungan tidak ditemukan.');let xp=db.periods.find(p=>p.id===x.periodId);if(xp&&(xp.status==='archived'||xp.status==='finalized'))return alert('Periode final/arsip terkunci.');
+ $('savingId').value=x.id;$('savingPerson').value=x.personId||'';
+ $('savingPerson').disabled=true;$('savingPeriod').value=(db.periods.find(p=>p.id===x.periodId)?.date||x.date||'-')+' — Mode edit';
+ $('savingAmount').value=x.amount;$('savingAmount').disabled=false;$('savingNote').value=x.note||'';
+ $('savingEditInfo').classList.remove('hidden');$('cancelSavingEdit').classList.remove('hidden');$('savingSubmit').textContent='Simpan Perubahan';
+ page('tabungan');
+}
+function cancelSavingEdit(){
+ $('savingForm').reset();$('savingId').value='';$('savingPerson').disabled=false;$('savingAmount').disabled=false;
+ $('savingAmount').placeholder='Masukkan nominal tetap';$('savingEditInfo').classList.add('hidden');
+ $('cancelSavingEdit').classList.add('hidden');$('savingSubmit').textContent='Simpan Tabungan';
+ let p=activePeriod();$('savingPeriod').value=p?`${p.date} — ${p.note||'Periode lelang aktif'}`:'Belum ada periode aktif';
+}
+$('cancelSavingEdit').onclick=cancelSavingEdit;
+function renderSavings(){
+ let p=activePeriod();
+ if(!$('savingId').value)$('savingPeriod').value=p?`${p.date} — ${p.note||'Periode lelang aktif'}`:'Belum ada periode aktif';
+ $('savingPeriodInfo').textContent=p?`Periode aktif: ${p.date}. Setiap penimbang hanya dapat memiliki satu input tabungan pada periode ini.`:'Buat periode lelang terlebih dahulu sebelum mencatat tabungan.';
+ let totals={};db.savings.forEach(s=>{let k=String(s.personId||('nama:'+s.personName));if(!totals[k])totals[k]={name:s.personName||'Penimbang',value:0};totals[k].value+=(s.type==='setor'?1:-1)*(Number(s.amount)||0)});
+ let summary=Object.values(totals).sort((a,b)=>a.name.localeCompare(b.name,'id')).map(x=>[esc(x.name),rupiah(x.value)]);
+ let hist=db.savings.slice().reverse().map(s=>[s.date||db.periods.find(p=>p.id===s.periodId)?.date||'-',esc(s.personName),rupiah(s.amount),esc(s.note||'-'),`<button class="small secondary" onclick="editSaving('${s.id}')">Edit</button>`]);
+ $('savingTable').innerHTML='<h3>Saldo per Penimbang</h3>'+(summary.length?table(['Nama','Total Tabungan'],summary):'<p class="muted">Belum ada saldo.</p>')+'<h3 style="margin-top:20px">Riwayat Setoran per Periode</h3>'+(hist.length?table(['Tanggal Periode','Nama','Nominal','Catatan','Aksi'],hist):'<p class="muted">Belum ada transaksi tabungan.</p>');
+}
+$('thrRate').value=db.thrRate;$('thrRate').onchange=()=>{db.thrRate=Number($('thrRate').value)||0;save()};
+function renderThr(){let years=[...new Set(db.periods.map(p=>p.date.slice(0,4)).concat([String(new Date().getFullYear())]))].sort().reverse();fillSelect($('thrYear'),years.map(y=>({value:y,label:y})));$('thrRate').value=db.thrRate}
+$('calcThr').onclick=renderThrTable;$('thrYear').onchange=renderThrTable;
+function thrData(personId,year){let p=db.people.find(x=>x.id===personId);if(!p)return null;let rate=Number($('thrRate').value)||0,weights=db.weights.filter(w=>w.personId===personId&&db.periods.find(x=>x.id===w.periodId)?.date.startsWith(year)),kg=weights.reduce((sum,w)=>sum+(Number(w.kg)||0),0);return {person:p,year,rate,kg,total:kg*rate,count:weights.length}}
+function renderThrTable(){let y=$('thrYear').value||String(new Date().getFullYear()),rate=Number($('thrRate').value)||0;db.thrRate=rate;let rows=db.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'id')).map(p=>{let d=thrData(p.id,y);return [esc(p.name),num(d.kg)+' kg',rupiah(rate),rupiah(d.total),`<button class="small" onclick="printThrReceipt('${p.id}')">Struk</button>`]});$('thrTable').innerHTML=`<p><b>Tahun ${y}</b> · Tarif ${rupiah(rate)}/kg</p>`+(rows.length?table(['Penimbang','Total kg setahun','Tarif/kg','THR','Aksi'],rows):'<p class="muted">Belum ada data.</p>')}
+function printThrReceipt(personId){let year=$('thrYear').value||String(new Date().getFullYear()),d=thrData(personId,year);if(!d)return alert('Data THR tidak ditemukan.');let body=`<div class="receipt"><h2>UPPB KARYA MAKMUR</h2><b>BUKTI PEMBAYARAN THR</b><hr><p>Nama: ${esc(d.person.name)}</p><p>Tahun: ${esc(d.year)}</p><p>Total berat tahunan: ${num(d.kg)} kg</p><p>Tarif THR/kg: ${rupiah(d.rate)}</p><hr><h3>Jumlah THR: ${rupiah(d.total)}</h3><small>UPPB Karya Makmur · Bukti pembayaran THR</small></div>`;openPrintDocument('Struk THR - '+d.person.name,body,'58mm 75mm')}
+
+function renderWorkers(){let rows=db.workers.slice().reverse().map(w=>[w.date,esc(w.name),rupiah(w.amount),esc(w.note||'-'),`<button class="small" onclick="printWorkerReceipt('${w.id}')">Struk</button>`]),total=db.workers.reduce((s,w)=>s+(Number(w.amount)||0),0);$('workerTable').innerHTML=`<p>Total pembayaran: <b>${rupiah(total)}</b></p>`+(rows.length?table(['Tanggal','Pekerja','Nominal','Keterangan','Aksi'],rows):'<p class="muted">Belum ada pembayaran.</p>')}
+function printWorkerReceipt(workerId){let w=db.workers.find(x=>x.id===workerId);if(!w)return alert('Data pembayaran pekerja tidak ditemukan.');let body=`<div class="receipt"><h2>UPPB KARYA MAKMUR</h2><b>BUKTI PEMBAYARAN PEKERJA</b><hr><p>Nama pekerja: ${esc(w.name)}</p><p>Tanggal: ${esc(w.date)}</p><p>Keterangan: ${esc(w.note||'-')}</p><hr><h3>Jumlah dibayar: ${rupiah(w.amount)}</h3><small>Penerima pembayaran</small><br><br><p>________________________</p><small>UPPB Karya Makmur</small></div>`;openPrintDocument('Struk Pekerja - '+w.name,body,'58mm 75mm')}
+
+function paymentRows(periodId){
+ let period=db.periods.find(p=>p.id===periodId);if(!period)return [];
+ let groups=new Map();
+ db.weights.filter(w=>w.periodId===periodId).forEach(w=>{
+  let key=String(w.personId||('nama:'+w.personName));
+  if(!groups.has(key))groups.set(key,{key,personId:w.personId||'',name:w.personName||'Penimbang',weights:[],kg:0});
+  let g=groups.get(key);g.weights.push(w);g.kg+=Number(w.kg)||0;
+ });
+ return [...groups.values()].map(g=>{
+  let prices=[...new Set(g.weights.map(w=>Number(w.price??period.price)))],mixedPrice=prices.length>1;
+  let price=mixedPrice?null:(prices[0]??(Number(period.price)||0));
+  let gross=mixedPrice?g.weights.reduce((sum,w)=>sum+(Number(w.total)||((Number(w.kg)||0)*(Number(w.price??period.price)||0))),0):g.kg*price;
+  let savingRecords=db.savings.filter(s=>s.periodId===periodId&&(s.personId?String(s.personId)===String(g.personId):s.personName===g.name));
+  let saving=savingRecords.length?(savingRecords[0].type==='setor'?1:-1)*(Number(savingRecords[0].amount)||0):0;
+  let feeDusun=g.kg*(Number(period.feeDusunRate)||0),feeDesa=g.kg*(Number(period.feeDesaRate)||0),feeKas=g.kg*(Number(period.feeKasRate)||0),workerPay=g.kg*(Number(period.workerRate)||0),feeTotal=feeDusun+feeDesa+feeKas;
+  return {...g,price,gross,saving:Math.max(0,saving),feeDusun,feeDesa,feeKas,workerPay,feeTotal,net:gross-Math.max(0,saving),mixedPrice,count:g.weights.length,duplicateSavings:savingRecords.length>1};
+ }).sort((a,b)=>a.name.localeCompare(b.name,'id'));
+}
+function renderPayments(){
+ let pid=$('paymentPeriod')?.value,period=db.periods.find(p=>p.id===pid),rows=period?paymentRows(pid):[];
+ if(!period){$('paymentSummary').textContent='Belum ada periode lelang.';$('paymentTable').innerHTML='<p class="muted">Buat periode terlebih dahulu.</p>';return}
+ let kg=rows.reduce((s,r)=>s+r.kg,0),gross=rows.reduce((s,r)=>s+r.gross,0),saving=rows.reduce((s,r)=>s+r.saving,0),net=rows.reduce((s,r)=>s+r.net,0);
+ $('paymentSummary').innerHTML=`<b>${esc(period.date)}</b> · ${rows.length} penimbang · ${num(kg)} kg · Nilai hak petani ${rupiah(gross)} · Tabungan ${rupiah(saving)} · <b>Dibayar ke petani ${rupiah(net)}</b>`;
+ $('paymentTable').innerHTML=rows.length?table(['Penimbang','Jumlah Timbang','Total Berat','Harga/kg','Total Kotor','Tabungan','Bersih Dibayar','Struk'],rows.map(r=>[
+  esc(r.name)+(r.duplicateSavings?' <span style="color:#b42318;font-weight:700">(Periksa tabungan ganda)</span>':''),r.count,num(r.kg)+' kg',r.mixedPrice?'Bervariasi':rupiah(r.price),rupiah(r.gross),rupiah(r.saving),`<b>${rupiah(r.net)}</b>`,
+  (r.duplicateSavings?'<span style="color:#b42318;font-weight:700">Periksa: ada lebih dari satu catatan tabungan</span>':r.net<0?'<span style="color:#b42318;font-weight:700">Tidak dapat dibayar: tabungan melebihi total kotor</span>':`<button class="small" onclick="printPaymentReceipt('${encodeURIComponent(r.key)}','${period.id}')">Cetak</button> <button class="small secondary" onclick="downloadPaymentPdf('${encodeURIComponent(r.key)}','${period.id}')">PDF</button>`)
+ ])):'<p class="muted">Belum ada penimbangan pada periode ini.</p>';
+}
+$('paymentPeriod').onchange=renderPayments;
+function renderArchivePeriods(){
+ let rows=db.periods.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{
+  let ws=db.weights.filter(w=>w.periodId===p.id),kg=ws.reduce((s,w)=>s+(Number(w.kg)||0),0);
+  let people=new Set(ws.map(w=>w.personId||w.personName)).size;
+  let state=p.officialHash?'Final & Disahkan':(p.status==='archived'?'Diarsipkan':'Terbuka');let act=`<button class="small secondary" onclick="openArchivedPayments('${p.id}')">Lihat Rekap</button> `+(p.officialHash?`<button class="small" onclick="printOfficialCertificate('${p.id}')">Sertifikat</button>`:`<button class="small" onclick="finalizePeriod('${p.id}')">Sahkan & Kunci</button>`);return [esc(p.date),esc(p.note||'-'),rupiah(p.price),ws.length+' transaksi',num(kg)+' kg',people+' penimbang',state,act];
+ });
+ $('archiveTable').innerHTML=rows.length?table(['Tanggal','Keterangan','Harga/kg','Transaksi','Berat','Penimbang','Status','Aksi'],rows):'<p class="muted">Belum ada periode untuk diarsipkan.</p>';
+}
+function openArchivedPayments(pid){$('paymentPeriod').value=pid;page('pembayaran');renderPayments()}
+
+function openPrintDocument(title,body,pageSize='A4'){
+ let win=window.open('','_blank','width=520,height=720');if(!win)return alert('Izinkan pop-up untuk mencetak atau menyimpan PDF.');
+ win.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
+ @page{size:${pageSize};margin:8mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#111;margin:0}
+ .receipt{position:relative;border:1px dashed #777;padding:5mm;max-width:100%;overflow:hidden}
+ .receipt:before{content:"UPPB KARYA MAKMUR";position:absolute;z-index:0;top:45%;left:4%;font-size:22px;font-weight:bold;color:#000;opacity:.07;transform:rotate(-22deg);white-space:nowrap}
+ .receipt>*{position:relative;z-index:1}h2,h3{text-align:center;margin:3px 0 8px}p{margin:5px 0}hr{border:0;border-top:1px dashed #555;margin:8px 0}
+ table{border-collapse:collapse;width:100%;font-size:11px}th,td{border-bottom:1px solid #bbb;padding:5px;text-align:left}
+ @media print{body{margin:0}.receipt{border:0}}
+ 
+.dashboard-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.chart-bars{display:flex;align-items:flex-end;gap:10px;height:205px;padding:18px 8px 2px;border-bottom:1px solid var(--line);overflow-x:auto}.chart-bar{min-width:34px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}.chart-bar .bar{width:min(34px,80%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#39a975,#145b3d);position:relative}.chart-bar small{font-size:10px;color:var(--muted);white-space:nowrap}.chart-bar b{font-size:10px;color:#315542}.allocation-chart{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:18px;min-height:205px}.donut{width:142px;height:142px;border-radius:50%;position:relative;margin:auto;background:conic-gradient(#21865a 0deg 90deg,#6ba6e8 90deg 180deg,#e7b34d 180deg 270deg,#a88bd8 270deg 360deg)}.donut:after{content:'';position:absolute;inset:28px;background:white;border-radius:50%}.donut-center{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-weight:800;font-size:13px;text-align:center}.legend{display:grid;gap:10px}.legend-row{display:flex;justify-content:space-between;gap:8px;font-size:12px}.legend-row span:first-child:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;background:var(--c)}
+@media(max-width:850px){.dashboard-grid{grid-template-columns:1fr}.allocation-chart{grid-template-columns:125px 1fr}.donut{width:118px;height:118px}}
+
+</style></head><body>${body}<script>window.onload=()=>{window.focus();window.print()}<\\/script></body></html>`);
+ win.document.close();
+}
+function periodReportHtml(pid){
+ let p=db.periods.find(x=>x.id===pid);if(!p)return '';
+ let rows=paymentRows(pid),kg=rows.reduce((a,r)=>a+r.kg,0),gross=rows.reduce((a,r)=>a+r.gross,0),saving=rows.reduce((a,r)=>a+r.saving,0),net=rows.reduce((a,r)=>a+r.net,0);
+ let tableHtml=`<table><thead><tr><th>Penimbang</th><th>Transaksi</th><th>Berat kg</th><th>Kotor</th><th>Tabungan</th><th>Bersih</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.count}</td><td>${num(r.kg)}</td><td>${rupiah(r.gross)}</td><td>${rupiah(r.saving)}</td><td>${rupiah(r.net)}</td></tr>`).join('')}</tbody></table>`;
+ return `<div class="receipt"><h2>UPPB KARYA MAKMUR</h2><h3>REKAP PERIODE LELANG</h3><p>Tanggal: ${esc(p.date)} · Harga dasar petani: ${rupiah(p.price)}/kg · Total dengan alokasi: ${rupiah(Number(p.price||0)+periodAddOnRate(p))}/kg</p><p>Tarif/kg: Dusun ${rupiah(p.feeDusunRate||0)} · Desa ${rupiah(p.feeDesaRate||0)} · Kas ${rupiah(p.feeKasRate||0)} · Pekerja ${rupiah(p.workerRate||0)}</p><p>Keterangan: ${esc(p.note||'-')} · Status: ${p.status==='archived'?'Diarsipkan':'Terbuka'}</p><hr><p>Jumlah penimbang: <b>${rows.length}</b></p><p>Total transaksi: <b>${rows.reduce((a,r)=>a+r.count,0)}</b></p><p>Total berat: <b>${num(kg)} kg</b></p><p>Nilai hak petani (harga dasar × kg): <b>${rupiah(gross)}</b></p><p>Total tabungan: <b>${rupiah(saving)}</b></p><p>Fee Dusun: <b>${rupiah(kg*(Number(p.feeDusunRate)||0))}</b> · Fee Desa: <b>${rupiah(kg*(Number(p.feeDesaRate)||0))}</b> · Kas: <b>${rupiah(kg*(Number(p.feeKasRate)||0))}</b> · Bayaran pekerja: <b>${rupiah(kg*(Number(p.workerRate)||0))}</b></p><p>Total nilai dasar + seluruh alokasi: <b>${rupiah(gross+kg*periodAddOnRate(p))}</b></p><h3>Pembayaran bersih kepada petani: ${rupiah(net)}</h3>${tableHtml}</div>`;
+}
+function openPeriodRecap(pid){let p=db.periods.find(x=>x.id===pid);if(!p)return alert('Periode tidak ditemukan.');openPrintDocument('Rekap Periode '+p.date,periodReportHtml(pid),'A4')}
+function peopleReportRows(){
+ let pid=$('peopleReportPeriod')?.value||'',periods=pid?[db.periods.find(p=>p.id===pid)].filter(Boolean):db.periods;
+ let map=new Map();
+ periods.forEach(p=>paymentRows(p.id).forEach(r=>{let k=String(r.personId||r.name);if(!map.has(k))map.set(k,{name:r.name,kg:0,gross:0,saving:0,net:0,count:0});let x=map.get(k);x.kg+=r.kg;x.gross+=r.gross;x.saving+=r.saving;x.net+=r.net;x.count+=r.count}));
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'id'));
+}
+function renderPeopleReport(){let rows=peopleReportRows();$('peopleReportTable').innerHTML=rows.length?table(['Penimbang','Jumlah timbang','Total berat','Total kotor','Tabungan','Bersih'],rows.map(r=>[esc(r.name),r.count,num(r.kg)+' kg',rupiah(r.gross),rupiah(r.saving),rupiah(r.net)])):'<p class="muted">Belum ada data pembayaran pada periode yang dipilih.</p>'}
+$('peopleReportPeriod').onchange=renderPeopleReport;
+$('peopleReportPdf').onclick=()=>{let pid=$('peopleReportPeriod').value,rows=peopleReportRows(),periodLabel=pid?(db.periods.find(p=>p.id===pid)?.date||'-'):'Semua Periode';let body=`<div class="receipt"><h2>UPPB KARYA MAKMUR</h2><h3>REKAP DATA PENIMBANG</h3><p>Periode: ${esc(periodLabel)}</p>${$('peopleReportTable').innerHTML}</div>`;openPrintDocument('Rekap Data Penimbang - '+periodLabel,body,'A4')};
+$('peopleReportExcel').onclick=()=>{let pid=$('peopleReportPeriod').value,label=pid?(db.periods.find(p=>p.id===pid)?.date||'periode'):'semua-periode',rows=peopleReportRows();downloadXlsx('rekap-data-penimbang-'+label+'.xlsx',[{name:'Rekap Penimbang',rows:[['Nama Penimbang','Jumlah Timbang','Total Berat (Kg)','Total Kotor (Rp)','Tabungan (Rp)','Pembayaran Bersih (Rp)'],...rows.map(r=>[r.name,r.count,r.kg,r.gross,r.saving,r.net])]}])};
+function renderAll(){if($('app').classList.contains('hidden'))return;renderPeople();renderPeriods();renderSelectors();renderPeopleReport();renderDashboard();renderWeightReports();renderRecap();renderSavings();renderThr();renderPayments();renderArchivePeriods();renderBackupCenter();renderGovernance();let p=activePeriod();$('periodPrompt').textContent=p?`Periode aktif: ${p.date} · Harga petani ${rupiah(p.price)}/kg · Total + alokasi ${rupiah(Number(p.price||0)+periodAddOnRate(p))}/kg`:'Belum ada periode. Atur tanggal dan harga di menu Periode & Harga terlebih dahulu.';updateWeightTotal()}
+
+
+function paymentReceiptData(encodedKey,periodId){
+ let key=decodeURIComponent(encodedKey),period=db.periods.find(p=>p.id===periodId);
+ if(!period)return null;
+ return paymentRows(periodId).find(r=>r.key===key)||null;
+}
+function receiptMarkup(d,period){
+ return `<div class="receipt"><div class="r-title">UPPB KARYA MAKMUR</div><div class="r-sub">STRUK PEMBAYARAN KARET · ${esc(period.date)}</div><div class="r-line"></div><div class="r-name">Penimbang: ${esc(d.name)}</div><div class="r-row"><span>Total berat (${d.count}x)</span><b>${num(d.kg)} kg</b></div><div class="r-row"><span>Harga/kg</span><b>${d.mixedPrice?'Bervariasi':rupiah(d.price)}</b></div><div class="r-row"><span>Total kotor</span><b>${rupiah(d.gross)}</b></div><div class="r-row"><span>Potongan tabungan</span><b>${rupiah(d.saving)}</b></div><div class="r-line"></div><div class="r-total"><span>DIBAYAR KE PETANI</span><b>${rupiah(d.net)}</b></div><div class="r-foot">UPPB KARYA MAKMUR · Terima kasih</div></div>`;
+}
+function printPaymentReceipt(encodedKey,periodId){
+ let d=paymentReceiptData(encodedKey,periodId),period=db.periods.find(p=>p.id===periodId);
+ if(!d||!period)return alert('Data pembayaran tidak ditemukan.');
+ let win=window.open('','_blank','width=360,height=480');if(!win)return alert('Izinkan pop-up untuk mencetak struk.');
+ win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Struk ${esc(d.name)}</title><style>
+ @page{size:58mm 40mm;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;width:58mm;height:40mm;background:#fff;color:#000;font:6.4pt Arial,sans-serif}
+ .receipt{position:relative;width:58mm;height:40mm;padding:1.2mm 2mm;overflow:hidden;line-height:1.15}
+ .receipt:before{content:"UPPB KARYA MAKMUR";position:absolute;z-index:0;top:17mm;left:2mm;font-size:13pt;font-weight:bold;letter-spacing:.5px;color:#000;opacity:.075;transform:rotate(-22deg);white-space:nowrap}
+ .receipt>*{position:relative;z-index:1}.r-title{text-align:center;font-size:8pt;font-weight:800}.r-sub{text-align:center;font-size:5.8pt;margin:.5mm 0}
+ .r-line{border-top:1px dashed #000;margin:.65mm 0}.r-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .r-row,.r-total{display:flex;justify-content:space-between;gap:1mm;margin:.45mm 0}.r-total{font-size:7.4pt;font-weight:bold}
+ .r-foot{text-align:center;font-size:5.3pt;margin-top:.7mm}
+ @media print{html,body{width:58mm;height:40mm}}
+ 
+.dashboard-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.chart-bars{display:flex;align-items:flex-end;gap:10px;height:205px;padding:18px 8px 2px;border-bottom:1px solid var(--line);overflow-x:auto}.chart-bar{min-width:34px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}.chart-bar .bar{width:min(34px,80%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#39a975,#145b3d);position:relative}.chart-bar small{font-size:10px;color:var(--muted);white-space:nowrap}.chart-bar b{font-size:10px;color:#315542}.allocation-chart{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:18px;min-height:205px}.donut{width:142px;height:142px;border-radius:50%;position:relative;margin:auto;background:conic-gradient(#21865a 0deg 90deg,#6ba6e8 90deg 180deg,#e7b34d 180deg 270deg,#a88bd8 270deg 360deg)}.donut:after{content:'';position:absolute;inset:28px;background:white;border-radius:50%}.donut-center{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-weight:800;font-size:13px;text-align:center}.legend{display:grid;gap:10px}.legend-row{display:flex;justify-content:space-between;gap:8px;font-size:12px}.legend-row span:first-child:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;background:var(--c)}
+@media(max-width:850px){.dashboard-grid{grid-template-columns:1fr}.allocation-chart{grid-template-columns:125px 1fr}.donut{width:118px;height:118px}}
+
+</style></head><body>${receiptMarkup(d,period)}<script>window.onload=()=>{window.focus();window.print();window.onafterprint=()=>window.close()}<\/script></body></html>`);
+ win.document.close();
+}
+function downloadPaymentPdf(encodedKey,periodId){
+ let d=paymentReceiptData(encodedKey,periodId),period=db.periods.find(p=>p.id===periodId);
+ if(!d||!period)return alert('Data pembayaran tidak ditemukan.');
+ let clean=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'?').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+ let lines=[
+  ['UPPB KARYA MAKMUR',8,'F2'],['STRUK PEMBAYARAN KARET',6,'F1'],['Tanggal: '+period.date,6,'F1'],
+  ['Penimbang: '+d.name,6,'F1'],['Total berat: '+num(d.kg)+' kg ('+d.count+'x)',6,'F1'],
+  ['Harga/kg: '+(d.mixedPrice?'Bervariasi':rupiah(d.price)),6,'F1'],['Total kotor: '+rupiah(d.gross),6,'F1'],
+  ['Potongan tabungan: '+rupiah(d.saving),6,'F1'],['DIBAYAR KE PETANI: '+rupiah(d.net),8,'F2'],['Terima kasih',5,'F1']
+ ];
+ let y=103,content='q 0.90 g BT /F2 15 Tf 7 49 Td (UPPB KARYA MAKMUR) Tj ET Q\n';
+ for(let [t,size,font] of lines){content+=`BT /${font} ${size} Tf 5 ${y} Td (${clean(t)}) Tj ET\n`;y-=9}
+ let enc=new TextEncoder(),objs=[];
+ objs[1]='<< /Type /Catalog /Pages 2 0 R >>';objs[2]='<< /Type /Pages /Kids [3 0 R] /Count 1 >>';
+ objs[3]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 164.4094488 113.3858268] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>';
+ objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';objs[5]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ objs[6]=`<< /Length ${enc.encode(content).length} >>\nstream\n${content}endstream`;
+ let pdf='%PDF-1.4\n',offsets=[0];for(let i=1;i<=6;i++){offsets[i]=enc.encode(pdf).length;pdf+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
+ let xref=enc.encode(pdf).length;pdf+='xref\n0 7\n0000000000 65535 f \n';for(let i=1;i<=6;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+=`trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ let blob=new Blob([pdf],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='struk-pembayaran-'+d.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'-'+period.date+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function printPage(){window.print()}
+$('printRekap').onclick=printPage;$('printThr').onclick=()=>{renderThrTable();printPage()};
+$('exportXlsx').onclick=()=>{let pid=$('filterPeriod').value,person=$('filterPerson').value,ws=db.weights.filter(w=>(!pid||w.periodId===pid)&&(!person||w.personId===person));let rows=[['Tanggal','Nama Penimbang','Berat (Kg)','Harga per Kg (Rp)','Total (Rp)'],...ws.map(w=>[db.periods.find(p=>p.id===w.periodId)?.date||'',w.personName,w.kg,w.price,w.total])];downloadXlsx('rekap-penimbangan.xlsx',[{name:'Rekap Penimbangan',rows}])};
+$('exportSavingXlsx').onclick=()=>{let rows=[['Tanggal Periode','Nama Penimbang','Nominal Tabungan (Rp)','Catatan'],...db.savings.map(s=>[s.date,s.personName,s.amount,s.note||''])];downloadXlsx('rekap-tabungan.xlsx',[{name:'Rekap Tabungan',rows}])};
+function downloadXlsx(filename,sheets){const E=new TextEncoder(),xe=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),col=n=>{let x='';while(n){let r=(n-1)%26;x=String.fromCharCode(65+r)+x;n=Math.floor((n-1)/26)}return x},sheet=rows=>'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>{let c=col(j+1)+(i+1);return typeof v==='number'?'<c r="'+c+'"><v>'+v+'</v></c>':'<c r="'+c+'" t="inlineStr"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>'}).join('')+'</row>').join('')+'</sheetData></worksheet>',f=[];f.push(['[Content_Types].xml','<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>']);f.push(['_rels/.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);f.push(['xl/workbook.xml','<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((x,i)=>'<sheet name="'+xe(x.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>']);f.push(['xl/_rels/workbook.xml.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>']);sheets.forEach((x,i)=>f.push(['xl/worksheets/sheet'+(i+1)+'.xml',sheet(x.rows)]));let ct=(()=>{let t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc=b=>{let c=0xffffffff;for(let x of b)c=ct[(c^x)&255]^(c>>>8);return(c^0xffffffff)>>>0},u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255];let L=[],C=[],off=0;for(let [name,txt] of f){let n=E.encode(name),d=E.encode(txt),z=crc(d),l=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(z),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...n,...d]);L.push(l);C.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(z),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off),...n]));off+=l.length}let cs=C.reduce((a,b)=>a+b.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(f.length),...u16(f.length),...u32(cs),...u32(off),...u16(0)]),blob=new Blob([...L,...C,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+function download(name,type,data){let blob=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function backupPayload(){return {app:'UPPB Karya Makmur',format:'uppb-full-backup',formatVersion:1,exportedAt:new Date().toISOString(),summary:{penimbang:db.people.length,periode:db.periods.length,penimbangan:db.weights.length,tabungan:db.savings.length,pembayaranPekerja:db.workers.length,auditTrail:(db.auditTrail||[]).length,periodeDisahkan:db.periods.filter(p=>p.officialHash).length},database:JSON.parse(JSON.stringify(db))}}
+function renderBackupCenter(){
+ let cards=[['Data Penimbang',db.people.length],['Periode & Harga',db.periods.length],['Input Penimbangan',db.weights.length],['Tabungan',db.savings.length],['Bayaran Pekerja',db.workers.length],['Periode Laporan Keuangan',db.periods.length],['Jejak Audit', (db.auditTrail||[]).length],['Periode Disahkan',db.periods.filter(p=>p.officialHash).length],['Tarif THR Tahunan',rupiah(db.thrRate)+'/kg']];
+ $('backupSummary').innerHTML=cards.map(([a,b])=>`<div class="stat"><small>${a}</small><strong>${b}</strong></div>`).join('');
+ fillSelect($('archiveExportPeriod'),db.periods.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>({value:p.id,label:p.date+' · '+rupiah(p.price)+'/kg'+(p.status==='archived'?' · Arsip':'')})),'Pilih periode');
+}
+function exportFullBackup(){download('backup-lengkap-uppb-karya-makmur-'+today()+'.json','application/json',JSON.stringify(backupPayload(),null,2))}
+$('backupBtn').onclick=exportFullBackup;
+$('exportPeriodBackup').onclick=()=>{
+ let p=db.periods.find(x=>x.id===$('archiveExportPeriod').value);if(!p)return alert('Pilih periode yang akan diekspor.');
+ let weights=db.weights.filter(w=>w.periodId===p.id),savings=db.savings.filter(x=>x.periodId===p.id),ids=new Set([...weights.map(x=>x.personId),...savings.map(x=>x.personId)].filter(Boolean));
+ let people=db.people.filter(x=>ids.has(x.id));let names=new Set([...weights.map(x=>x.personName),...savings.map(x=>x.personName)]);people=[...people,...db.people.filter(x=>!people.some(y=>y.id===x.id)&&names.has(x.name))];
+ let workers=db.workers.filter(w=>w.date===p.date),ledger=(db.ledger||[]).filter(x=>x.periodId===p.id||x.date===p.date);
+ let pack={app:'UPPB Karya Makmur',format:'uppb-period-archive',formatVersion:2,exportedAt:new Date().toISOString(),period:p,people,weights,savings,workers,ledger,auditTrail:(db.auditTrail||[]),feeRates:db.feeRates,thrRate:db.thrRate,governance:db.governance,summary:{penimbang:people.length,penimbangan:weights.length,tabungan:savings.length,pembayaranPekerja:workers.length,transaksiAkuntansi:ledger.length,totalKg:weights.reduce((a,x)=>a+(Number(x.kg)||0),0),totalNilai:weights.reduce((a,x)=>a+(Number(x.total)||0),0)}};
+ download('arsip-uppb-'+p.date+'.json','application/json',JSON.stringify(pack,null,2));
+};
+function canonicalJSON(value){if(Array.isArray(value))return '['+value.map(canonicalJSON).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonicalJSON(value[k])).join(',')+'}';return JSON.stringify(value)}
+async function sha256(value){if(!crypto?.subtle)throw Error('Fitur SHA-256 tidak tersedia di browser ini. Buka aplikasi melalui browser modern/HTTPS atau localhost.');let bytes=new TextEncoder().encode(typeof value==='string'?value:canonicalJSON(value));let hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function officialSnapshot(pid){let period=db.periods.find(p=>p.id===pid);return {organization:'UPPB KARYA MAKMUR',period:{id:period.id,date:period.date,price:period.price,feeDusunRate:period.feeDusunRate||0,feeDesaRate:period.feeDesaRate||0,feeKasRate:period.feeKasRate||0,workerRate:period.workerRate||0,workerNames:period.workerNames||[],note:period.note||''},people:db.people.filter(x=>db.weights.some(w=>w.periodId===pid&&(w.personId===x.id||w.personName===x.name))),weights:db.weights.filter(x=>x.periodId===pid),savings:db.savings.filter(x=>x.periodId===pid),workers:db.workers.filter(x=>x.date===period.date),ledger:automaticFinancialRows().filter(x=>x.periodId===pid),feeRates:{dusun:period.feeDusunRate||0,desa:period.feeDesaRate||0,kas:period.feeKasRate||0,worker:period.workerRate||0},capturedAt:new Date().toISOString()}}
+async function finalizePeriod(pid){let p=db.periods.find(x=>x.id===pid);if(!p)return;if(p.officialHash)return alert('Periode ini sudah memiliki pengesahan resmi.');let g=db.governance||{};if(!g.chair||!g.treasurer||!g.secretary)return alert('Lengkapi dan simpan nama Ketua, Bendahara, dan Sekretaris pada menu Pengesahan & Audit terlebih dahulu.');if(!confirm('Sahkan dan kunci periode '+p.date+'? Pastikan seluruh penimbangan, pembayaran, fee, tabungan, dan transaksi sudah diperiksa.'))return;try{let snapshot=officialSnapshot(pid),hash=await sha256(snapshot);p.status='archived';p.archivedAt=new Date().toISOString();p.officialSnapshot=snapshot;p.officialHash=hash;p.documentNo='UPPB-KM/'+p.date.replaceAll('-','')+'/'+String(db.periods.filter(x=>x.officialHash).length+1).padStart(3,'0');p.approval={chair:g.chair,treasurer:g.treasurer,secretary:g.secretary,approvedAt:new Date().toISOString()};db.auditTrail??=[];db.auditTrail.push({id:id(),at:new Date().toISOString(),actor:'PENGURUS UPPB',action:'PENGESAHAN & PENGUNCIAN PERIODE',periodId:pid,details:'Dokumen '+p.documentNo+' · SHA-256 '+hash});save();alert('Periode berhasil disahkan dan dikunci. Cetak sertifikat melalui tombol Sertifikat.')}catch(e){alert('Pengesahan gagal: '+e.message)}}
+async function verifyOfficialHash(){let h=$('verifyHash').value.trim().toUpperCase(),p=db.periods.find(x=>x.officialHash===h);if(!p){$('verifyResult').innerHTML='<div class="notice" style="background:#fff0f0;color:#9b1c1c">Tidak ditemukan arsip final dengan kode hash tersebut pada database/perangkat ini.</div>';return}try{let actual=await sha256(p.officialSnapshot);let ok=actual===p.officialHash;$('verifyResult').innerHTML=`<div class="notice" style="background:${ok?'#e9f8ef':'#fff0f0'};color:${ok?'#17663b':'#9b1c1c'}"><b>${ok?'DOKUMEN VALID':'PERINGATAN: HASH TIDAK COCOK'}</b><br>Nomor: ${esc(p.documentNo||'-')}<br>Periode: ${esc(p.date)}<br>Hash arsip: ${esc(p.officialHash)}<br>Hasil pemeriksaan: ${ok?'Isi snapshot cocok dengan sidik digital tersimpan.':'Isi snapshot tidak cocok.'}</div>`}catch(e){$('verifyResult').textContent=e.message}}
+function printOfficialCertificate(pid){let p=db.periods.find(x=>x.id===pid);if(!p?.officialHash)return alert('Periode belum disahkan.');let a=p.approval||{},snap=p.officialSnapshot||{},kg=(snap.weights||[]).reduce((n,w)=>n+(Number(w.kg)||0),0),gross=(snap.weights||[]).reduce((n,w)=>n+(Number(w.total)||0),0);let body=`<div style="font-family:Arial;padding:22px;color:#14251b"><div style="text-align:center;border-bottom:3px double #245b3d;padding-bottom:14px"><h2 style="margin:0">UPPB KARYA MAKMUR</h2><div>BUKTI PENGESAHAN DAN KEASLIAN ARSIP DATA</div><small>Sistem Administrasi Lelang Karet</small></div><h3 style="text-align:center;margin-top:28px">SERTIFIKAT PENGESAHAN LAPORAN PERIODE</h3><p>Dengan ini dinyatakan bahwa data periode lelang berikut telah diperiksa dan disahkan oleh pengurus UPPB Karya Makmur berdasarkan catatan yang tersimpan pada sistem.</p><table style="width:100%;border-collapse:collapse" border="1" cellpadding="8"><tr><td>Nomor Dokumen</td><td><b>${esc(p.documentNo||'-')}</b></td></tr><tr><td>Tanggal Periode</td><td>${esc(p.date)}</td></tr><tr><td>Harga lelang/kg</td><td>${rupiah(p.price)}</td></tr><tr><td>Jumlah transaksi</td><td>${(snap.weights||[]).length}</td></tr><tr><td>Total berat</td><td>${num(kg)} kg</td></tr><tr><td>Total nilai karet</td><td>${rupiah(gross)}</td></tr><tr><td>Waktu pengesahan</td><td>${esc(a.approvedAt||p.archivedAt||'-')}</td></tr></table><p><b>Sidik digital SHA-256:</b><br><span style="font-family:monospace;word-break:break-all;font-size:10px">${esc(p.officialHash)}</span></p><p style="font-size:11px">Kode ini dapat diverifikasi melalui menu Pengesahan & Audit pada salinan database resmi. Hash membuktikan integritas snapshot digital yang disimpan; tanda tangan basah/elektronik pengurus tetap diperlukan sesuai tata kelola dan ketentuan yang berlaku.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;margin-top:45px"><div>Ketua UPPB<br><br><br><b><u>${esc(a.chair||'-')}</u></b><br>Pengesah Utama</div><div>Bendahara<br><br><br><b><u>${esc(a.treasurer||'-')}</u></b><br>Pemeriksa Keuangan</div><div>Sekretaris<br><br><br><b><u>${esc(a.secretary||'-')}</u></b><br>Pemeriksa Administrasi</div></div><p style="text-align:center;margin-top:35px;font-size:10px">Dokumen diterbitkan oleh Sistem Administrasi UPPB Karya Makmur.</p></div>`;openPrintDocument('Sertifikat '+(p.documentNo||p.date),body,'A4')}
+function renderGovernance(){let g=db.governance||{};$('signChair').value=g.chair||'';$('signTreasurer').value=g.treasurer||'';$('signSecretary').value=g.secretary||'';$('governanceStatus').textContent='Pengurus aktif: '+(g.chair||'Belum diisi')+' (Ketua), '+(g.treasurer||'Belum diisi')+' (Bendahara), '+(g.secretary||'Belum diisi')+' (Sekretaris).';}
+function setGovernanceEdit(on){['signChair','signTreasurer','signSecretary'].forEach(k=>$(k).readOnly=!on);$('editSignatories').classList.toggle('hidden',on);$('saveSignatories').classList.toggle('hidden',!on);$('cancelSignatories').classList.toggle('hidden',!on);}
+$('editSignatories').onclick=()=>setGovernanceEdit(true);
+$('cancelSignatories').onclick=()=>{renderGovernance();setGovernanceEdit(false)};
+$('saveSignatories').onclick=()=>{let old={...(db.governance||{})},next={chair:$('signChair').value.trim(),treasurer:$('signTreasurer').value.trim(),secretary:$('signSecretary').value.trim()};if(!next.chair||!next.treasurer||!next.secretary)return alert('Nama Ketua, Bendahara, dan Sekretaris wajib diisi.');if(!confirm('Simpan perubahan susunan pengurus pengesah? Dokumen yang sudah disahkan tidak akan diubah.'))return;db.governance=next;db.auditTrail??=[];db.auditTrail.push({id:id(),at:new Date().toISOString(),actor:'ADMIN',action:'PERUBAHAN IDENTITAS PENGURUS',details:'Sebelum: '+JSON.stringify(old)+' | Sesudah: '+JSON.stringify(next)});save();renderGovernance();setGovernanceEdit(false);alert('Identitas pengurus berhasil diperbarui. Riwayat perubahan tercatat; sertifikat lama tetap memakai nama pengurus saat pengesahan.');};renderGovernance();$('verifyHashBtn').onclick=verifyOfficialHash;
+function renderGovernance(){let g=db.governance||{};if(document.activeElement!==$('signChair'))$('signChair').value=g.chair||'';if(document.activeElement!==$('signTreasurer'))$('signTreasurer').value=g.treasurer||'';if(document.activeElement!==$('signSecretary'))$('signSecretary').value=g.secretary||'';let logs=(db.auditTrail||[]).slice().reverse().slice(0,100);$('auditTable').innerHTML=logs.length?table(['Waktu','Pelaku','Aktivitas','Rincian'],logs.map(x=>[esc(x.at||'-'),esc(x.actor||'ADMIN'),esc(x.action||'PERUBAHAN DATA'),esc(x.details||'-')])):'<p class="muted">Belum ada aktivitas tercatat.</p>'}
+function validArray(d,k,required=false){if(required&&!Array.isArray(d[k]))throw Error('Bagian '+k+' tidak ditemukan atau tidak valid.');if(d[k]!==undefined&&!Array.isArray(d[k]))throw Error('Bagian '+k+' tidak valid.');}
+function mergeById(current,incoming){let m=new Map(current.map(x=>[String(x.id),x]));incoming.forEach(x=>{if(x&&x.id!==undefined)m.set(String(x.id),x)});return [...m.values()]}
+$('restoreBtn').onclick=()=>{
+ let f=$('restoreFile').files[0];if(!f)return alert('Pilih file backup terlebih dahulu.');
+ let r=new FileReader();r.onload=()=>{try{
+  let raw=JSON.parse(r.result);if(!raw||typeof raw!=='object')throw Error('File JSON tidak berisi objek backup.');
+  let isPeriod=raw.format==='uppb-period-archive';let d=raw.format==='uppb-full-backup'?raw.database:raw;
+  if(isPeriod){if(!raw.period||!raw.period.id||!Array.isArray(raw.weights)||!Array.isArray(raw.people)||!Array.isArray(raw.savings)||!Array.isArray(raw.workers))throw Error('Paket arsip periode tidak lengkap.');}
+  else {validArray(d,'people',true);validArray(d,'periods',true);validArray(d,'weights',true);validArray(d,'savings');validArray(d,'workers');validArray(d,'auditTrail');}
+  let ask=isPeriod?'Impor arsip periode '+raw.period.date+'? Data periode tersebut akan ditambahkan atau diperbarui, periode lain tetap aman.':'Pulihkan backup lengkap? Seluruh data yang sedang ada akan diganti.';
+  if(!confirm(ask+' Aplikasi akan mengunduh backup kondisi saat ini terlebih dahulu.'))return;
+  download('backup-sebelum-impor-uppb-'+today()+'.json','application/json',JSON.stringify(backupPayload(),null,2));
+  if(isPeriod){
+   db.people=mergeById(db.people,raw.people);db.periods=mergeById(db.periods,[raw.period]);db.weights=mergeById(db.weights,raw.weights);db.savings=mergeById(db.savings,raw.savings);db.workers=mergeById(db.workers,raw.workers);db.ledger=mergeById(db.ledger||[],raw.ledger||[]);db.auditTrail=mergeById(db.auditTrail||[],raw.auditTrail||[]);db.feeRates={...(db.feeRates||{}),...(raw.feeRates||{})};if(raw.thrRate!==undefined)db.thrRate=Number(raw.thrRate)||0;if(raw.governance)db.governance={...(db.governance||{}),...raw.governance};
+  }else{
+   db={...blank(),...d,people:d.people,periods:d.periods,weights:d.weights,savings:Array.isArray(d.savings)?d.savings:[],workers:Array.isArray(d.workers)?d.workers:[],ledger:Array.isArray(d.ledger)?d.ledger:[],auditTrail:Array.isArray(d.auditTrail)?d.auditTrail:[],governance:d.governance||{chair:'',treasurer:'',secretary:''},feeRates:d.feeRates||{},thrRate:Number(d.thrRate??100),savedReports:Array.isArray(d.savedReports)?d.savedReports:[]};
+  }
+  save();$('restoreFile').value='';alert(isPeriod?'Arsip periode berhasil diimpor. Data sudah digabungkan dan akan tampil pada menu terkait.':'Backup lengkap berhasil dipulihkan. Semua data penimbang, periode, penimbangan, rekap, pembayaran, tabungan, THR tahunan, dan bayaran pekerja telah dimuat kembali.');
+ }catch(e){alert('Impor/pemulihan gagal: '+(e?.message||'File tidak valid.'))}};r.readAsText(f)
+};
+
+// Modul Fee Tahunan dan Akuntansi
+function feeRateFor(date){let p=db.periods.find(x=>x.date===date);return p?{dusun:Number(p.feeDusunRate)||0,desa:Number(p.feeDesaRate)||0,kas:Number(p.feeKasRate)||0,worker:Number(p.workerRate)||0}:{dusun:0,desa:0,kas:0,worker:0}}
+function feeTotalsForPeriod(pid){let p=db.periods.find(x=>x.id===pid);if(!p)return {dusun:0,desa:0,kas:0,worker:0,kg:0};let kg=db.weights.filter(w=>w.periodId===pid).reduce((a,w)=>a+(Number(w.kg)||0),0);return {kg,dusun:kg*(Number(p.feeDusunRate)||0),desa:kg*(Number(p.feeDesaRate)||0),kas:kg*(Number(p.feeKasRate)||0),worker:kg*(Number(p.workerRate)||0)}}
+function workerSharesForPeriod(pid){
+ let p=db.periods.find(x=>x.id===pid);if(!p)return {kg:0,pool:0,workers:[],rate:0};
+ let kg=db.weights.filter(w=>w.periodId===pid).reduce((a,w)=>a+(Number(w.kg)||0),0),pool=Math.round(kg*(Number(p.workerRate)||0));
+ let names=Array.isArray(p.workerNames)?p.workerNames:[],base=names.length?Math.floor(pool/names.length):0,rem=names.length?pool%names.length:0;
+ return {kg,pool,rate:Number(p.workerRate)||0,workers:names.map((name,i)=>({name,amount:base+(i<rem?1:0)}))};
+}
+let activeAllocationKind='dusun';
+function allocationKindLabel(k){return ({dusun:'Fee Dusun',desa:'Fee Desa',kas:'Kas UPPB',worker:'Bayaran Pekerja'})[k]||'Alokasi'}
+function allocationAmount(p,k){let f=feeTotalsForPeriod(p.id);return k==='worker'?workerSharesForPeriod(p.id).pool:f[k]||0}
+function allocationTotals(kind,rows){if(kind!=='worker')return {kg:rows.reduce((a,r)=>a+(Number(r.kg)||0),0),total:rows.reduce((a,r)=>a+(Number(r.amount)||0),0)};let seen=new Map();rows.forEach(r=>{if(!seen.has(r.periodId))seen.set(r.periodId,{kg:Number(r.kg)||0,pool:Number(r.pool)||0})});return {kg:[...seen.values()].reduce((a,r)=>a+r.kg,0),total:[...seen.values()].reduce((a,r)=>a+r.pool,0)}}
+function allocationRows(kind,range,key){
+ let ps=db.periods.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ if(range==='period')ps=ps.filter(p=>p.id===key);
+ else if(range==='month')ps=ps.filter(p=>p.date.slice(0,7)===key);
+ else if(range==='year')ps=ps.filter(p=>p.date.slice(0,4)===key);
+ if(kind!=='worker')return ps.map(p=>{let f=feeTotalsForPeriod(p.id),rate=kind==='dusun'?p.feeDusunRate:kind==='desa'?p.feeDesaRate:p.feeKasRate;return {periodId:p.id,date:p.date,kg:f.kg,rate:Number(rate)||0,amount:allocationAmount(p,kind)}});
+ let out=[];ps.forEach(p=>{let x=workerSharesForPeriod(p.id);if(x.workers.length)x.workers.forEach(w=>out.push({periodId:p.id,date:p.date,kg:x.kg,rate:x.rate,pool:x.pool,name:w.name,amount:w.amount,workerCount:x.workers.length}));else out.push({periodId:p.id,date:p.date,kg:x.kg,rate:x.rate,pool:x.pool,name:'Belum ada nama pekerja',amount:0,workerCount:0})});return out;
+}
+function allocationFilterOptions(range){let ps=db.periods.slice().sort((a,b)=>b.date.localeCompare(a.date));if(range==='period')return ps.map(p=>({value:p.id,label:p.date}));if(range==='month')return [...new Set(ps.map(p=>p.date.slice(0,7)))].sort().reverse().map(x=>({value:x,label:x}));if(range==='year')return [...new Set(ps.map(p=>p.date.slice(0,4)))].sort().reverse().map(x=>({value:x,label:x}));return []}
+function renderSavedAllocationReports(){let arr=(db.savedReports||[]).slice().sort((a,b)=>b.savedAt.localeCompare(a.savedAt));$('savedAllocationReports').innerHTML=arr.length?table(['Tanggal Simpan','Jenis Rekap','Filter','Jumlah','Aksi'],arr.map(r=>[new Date(r.savedAt).toLocaleString('id-ID'),esc(r.title),esc(r.filterLabel),rupiah(r.total),`<button class="small" onclick="openSavedAllocationReport('${r.id}')">Buka / Cetak</button> <button class="small danger" onclick="deleteSavedAllocationReport('${r.id}')">Hapus</button>`])):'<p class="muted">Belum ada rekap yang disimpan.</p>'}
+function renderFee(){
+ let periods=db.periods.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ let sel=$('workerRosterPeriod'),prior=sel.value;sel.innerHTML=periods.map(p=>`<option value="${p.id}">${p.date}</option>`).join('');if(periods.some(p=>p.id===prior))sel.value=prior;else if(periods.length)sel.value=periods[0].id;
+ let rangeEl=$('allocationRange'),filterEl=$('allocationFilter'),range=rangeEl.value||'period',old=filterEl.value,opts=allocationFilterOptions(range);
+ filterEl.innerHTML=(range==='all'?'<option value="">Semua Data</option>':'<option value="">Pilih filter</option>')+opts.map(o=>`<option value="${o.value}">${esc(o.label)}</option>`).join('');
+ if(opts.some(o=>o.value===old))filterEl.value=old;else if(opts.length)filterEl.value=opts[0].value;
+ let key=filterEl.value,kind=activeAllocationKind,rows=allocationRows(kind,range,key),totals=allocationTotals(kind,rows),kg=totals.kg,total=totals.total;
+ let uniquePeriods=new Set(rows.map(r=>r.periodId));
+ $('allocationSummary').innerHTML=`<div class="stats"><div class="stat"><small>${kind==='worker'?'Total Dana Pekerja':allocationKindLabel(kind)}</small><strong>${rupiah(total)}</strong></div><div class="stat"><small>Total Berat</small><strong>${num(kg)} kg</strong></div><div class="stat"><small>Jumlah Periode</small><strong>${uniquePeriods.size}</strong></div>${kind==='worker'?`<div class="stat"><small>Jumlah Penerima</small><strong>${rows.filter(r=>r.name!=='Belum ada nama pekerja').length}</strong></div>`:''}</div>`;
+ let html='';
+ if(kind==='worker'){
+  html=`<h3>Rincian Pembayaran Pekerja</h3>${rows.length?table(['Periode','Total Kg','Tarif/kg','Total Dana Periode','Nama Pekerja','Jumlah Dibayar','Aksi'],rows.map(r=>[r.date,num(r.kg)+' kg',rupiah(r.rate),rupiah(r.pool),esc(r.name),rupiah(r.amount),`<button class="small secondary" onclick="editWorkerRosterForPeriod('${r.periodId}')">Edit Nama</button>`])):'<p class="muted">Belum ada data pekerja untuk filter ini.</p>'}`;
+ }else{
+  html=`<h3>Rincian ${allocationKindLabel(kind)}</h3>${rows.length?table(['Periode','Total Kg','Tarif/kg','Jumlah Alokasi','Aksi'],rows.map(r=>[r.date,num(r.kg)+' kg',rupiah(r.rate)+'/kg',`<b>${rupiah(r.amount)}</b>`,`<button class="small secondary" onclick="editAllocationPeriod('${r.periodId}')">Edit Sumber</button>`])):'<p class="muted">Belum ada data untuk filter ini.</p>'}`;
+ }
+ if(range==='month'||range==='year'||range==='all'){
+  let byPeriod=rows.reduce((o,r)=>{let k=r.date;o[k]??={kg:r.kg,amount:kind==='worker'?r.pool:r.amount};return o},{});
+  html+=`<p class="muted">Rekap merupakan gabungan otomatis dari ${uniquePeriods.size} periode yang masuk dalam filter.</p>`;
+ }
+ $('allocationReport').innerHTML=html;
+ document.querySelectorAll('.allocation-tab').forEach(b=>{let active=b.dataset.kind===kind;b.classList.toggle('active',active);b.classList.toggle('secondary',!active)});
+ $('workerRosterPanel').style.display=kind==='worker'?'block':'none';renderWorkerRoster();renderSavedAllocationReports();
+}
+function renderWorkerRoster(){let pid=$('workerRosterPeriod')?.value,p=db.periods.find(x=>x.id===pid);if(!p){$('workerRosterList').innerHTML='<p class="muted">Pilih periode terlebih dahulu.</p>';$('workerPoolSummary').innerHTML='';return}let names=Array.isArray(p.workerNames)?p.workerNames:[],x=workerSharesForPeriod(pid);$('workerRosterList').innerHTML=names.length?table(['No','Nama Pekerja','Aksi'],names.map((n,i)=>[i+1,esc(n),`<button class="small secondary" onclick="editWorkerName('${p.id}',${i})">Edit Nama</button> <button class="small danger" onclick="removeWorkerName('${p.id}',${i})">Hapus</button>`])):'<p class="muted">Belum ada nama pekerja pada periode ini.</p>';$('workerPoolSummary').innerHTML=`<div class="notice">Total berat: <b>${num(x.kg)} kg</b> × tarif <b>${rupiah(x.rate)}/kg</b> = total dana <b>${rupiah(x.pool)}</b>. Dibagi rata kepada <b>${names.length}</b> pekerja. ${names.length?'Sisa pembulatan dibagikan satu rupiah demi satu rupiah sesuai urutan nama.':'Tambahkan nama pekerja agar dana dapat dibagi.'}</div>`}
+function editWorkerRosterForPeriod(pid){$('workerRosterPeriod').value=pid;renderWorkerRoster();$('workerRosterPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function addWorkerName(){let pid=$('workerRosterPeriod').value,p=db.periods.find(x=>x.id===pid),name=$('workerRosterName').value.trim();if(!p)return alert('Pilih periode terlebih dahulu.');if(!name)return alert('Masukkan nama pekerja.');if(['archived','finalized'].includes(p.status)||p.officialHash)return alert('Periode sudah dikunci.');p.workerNames=Array.isArray(p.workerNames)?p.workerNames:[];if(p.workerNames.some(x=>x.toLowerCase()===name.toLowerCase()))return alert('Nama pekerja sudah ada pada periode ini.');p.workerNames.push(name);$('workerRosterName').value='';save()}
+function editWorkerName(pid,index){let p=db.periods.find(x=>x.id===pid);if(!p||!Array.isArray(p.workerNames)||!p.workerNames[index])return;if(['archived','finalized'].includes(p.status)||p.officialHash)return alert('Periode sudah dikunci.');let old=p.workerNames[index],next=prompt('Perbaiki nama pekerja:',old);if(next===null)return;next=next.trim();if(!next)return alert('Nama pekerja tidak boleh kosong.');if(p.workerNames.some((x,i)=>i!==index&&x.toLowerCase()===next.toLowerCase()))return alert('Nama tersebut sudah terdaftar pada periode ini.');p.workerNames[index]=next;save()}
+function editAllocationPeriod(pid){let p=db.periods.find(x=>x.id===pid);if(!p)return;if(p.status==='archived'||p.status==='finalized'||p.officialHash)return alert('Periode ini sudah dikunci. Koreksi harus melalui berita acara koreksi.');editPeriod(pid)}
+function saveAllocationReport(){let range=$('allocationRange').value,key=$('allocationFilter').value,rows=allocationRows(activeAllocationKind,range,key);if(!rows.length)return alert('Tidak ada data rekap untuk disimpan.');let label=range==='all'?'Semua Data':range==='period'?(db.periods.find(p=>p.id===key)?.date||'Periode'):key;let total=allocationTotals(activeAllocationKind,rows).total;db.savedReports??=[];db.savedReports.push({id:id(),savedAt:new Date().toISOString(),kind:activeAllocationKind,title:allocationKindLabel(activeAllocationKind),range,key,filterLabel:label,total,rows:JSON.parse(JSON.stringify(rows))});save();alert('Rekap berhasil disimpan sebagai snapshot.')}
+function allocationReportHTML(r){let rows=r.rows||[];return `<h2>UPPB KARYA MAKMUR</h2><h3>${esc(r.title)} · ${esc(r.filterLabel)}</h3><p>Disimpan: ${new Date(r.savedAt).toLocaleString('id-ID')}</p>${table(r.kind==='worker'?['Periode','Total Kg','Tarif/kg','Dana Periode','Nama Pekerja','Pembayaran']:['Periode','Total Kg','Tarif/kg','Jumlah'],rows.map(x=>r.kind==='worker'?[x.date,num(x.kg)+' kg',rupiah(x.rate),rupiah(x.pool),esc(x.name),rupiah(x.amount)]:[x.date,num(x.kg)+' kg',rupiah(x.rate)+'/kg',rupiah(x.amount)]))}<h3>Total: ${rupiah(r.total)}</h3>`}
+function openSavedAllocationReport(rid){let r=(db.savedReports||[]).find(x=>x.id===rid);if(!r)return alert('Rekap tersimpan tidak ditemukan.');openPrintDocument('Arsip '+r.title,allocationReportHTML(r),'A4')}
+function deleteSavedAllocationReport(rid){if(!confirm('Hapus snapshot rekap ini? Data operasional tidak akan terhapus.'))return;db.savedReports=(db.savedReports||[]).filter(x=>x.id!==rid);save()}
+function printCurrentAllocationReport(){let r={title:allocationKindLabel(activeAllocationKind),filterLabel:$('allocationRange').selectedOptions[0]?.text+' · '+($('allocationFilter').selectedOptions[0]?.text||'Semua Data'),savedAt:new Date().toISOString(),kind:activeAllocationKind,rows:allocationRows(activeAllocationKind,$('allocationRange').value,$('allocationFilter').value)};let total=allocationTotals(activeAllocationKind,r.rows).total;r.total=total;openPrintDocument('Rekap '+r.title,allocationReportHTML(r),'A4')}
+function exportCurrentAllocationReport(){let kind=activeAllocationKind,rows=allocationRows(kind,$('allocationRange').value,$('allocationFilter').value);let data=kind==='worker'?[['Periode','Total Kg','Tarif/kg','Total Dana Periode','Nama Pekerja','Pembayaran','Jumlah Pekerja'],...rows.map(r=>[r.date,r.kg,r.rate,r.pool,r.name,r.amount,r.workerCount])]:[['Periode','Total Kg','Tarif/kg','Jumlah Alokasi'],...rows.map(r=>[r.date,r.kg,r.rate,r.amount])];downloadXlsx('rekap-'+kind+'-uppb-'+today()+'.xlsx',[{name:allocationKindLabel(kind).slice(0,28),rows:data}])}
+$('workerRosterPeriod')?.addEventListener('change',renderWorkerRoster);
+function removeWorkerName(pid,index){let p=db.periods.find(x=>x.id===pid);if(!p||['archived','finalized'].includes(p.status)||p.officialHash)return alert('Periode sudah final/diarsipkan.');if(!confirm('Hapus nama pekerja dari daftar periode ini?'))return;p.workerNames.splice(index,1);save()}
+
+
+// Laporan akuntansi dibentuk otomatis dari catatan operasional (single source of truth).
+function automaticFinancialRows(){
+ let out=[];
+ db.periods.forEach(p=>{
+  let ws=db.weights.filter(w=>w.periodId===p.id),rows=paymentRows(p.id);
+  let kg=ws.reduce((a,w)=>a+(Number(w.kg)||0),0);
+  let gross=ws.reduce((a,w)=>a+(Number(w.total)||((Number(w.kg)||0)*(Number(w.price??p.price)||0))),0);
+  let saving=rows.reduce((a,r)=>a+r.saving,0),dusun=rows.reduce((a,r)=>a+r.feeDusun,0),desa=rows.reduce((a,r)=>a+r.feeDesa,0),kas=rows.reduce((a,r)=>a+r.feeKas,0),net=rows.reduce((a,r)=>a+r.net,0),workers=workerSharesForPeriod(p.id).pool,totalAddons=dusun+desa+kas+workers,totalRequirement=gross+totalAddons;
+  out.push({date:p.date,periodId:p.id,period:p.date,price:p.price,feeDusunRate:Number(p.feeDusunRate)||0,feeDesaRate:Number(p.feeDesaRate)||0,feeKasRate:Number(p.feeKasRate)||0,workerRate:Number(p.workerRate)||0,kg,gross,saving,dusun,desa,kas,net,workers,totalAddons,totalRequirement,transactions:ws.length,people:rows.length,workerShares:workerSharesForPeriod(p.id).workers});
+ });
+ return out.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function ledgerDateMatch(x,range,key){if(range==='all')return true;if(range==='period')return x.periodId===key;if(range==='month')return x.date.slice(0,7)===key;if(range==='year')return x.date.slice(0,4)===key;return true}
+function renderLedger(){
+ let all=automaticFinancialRows(),range=$('ledgerRange').value,opts=[];
+ if(range==='period')opts=all.slice().reverse().map(x=>({value:x.periodId,label:x.date}));
+ if(range==='month')opts=[...new Set(all.map(x=>x.date.slice(0,7)))].sort().reverse().map(x=>({value:x,label:x}));
+ if(range==='year')opts=[...new Set(all.map(x=>x.date.slice(0,4)))].sort().reverse().map(x=>({value:x,label:x}));
+ let filter=$('ledgerFilter'),old=filter.value;filter.innerHTML=(range==='all'?'<option value="">Semua periode</option>':(opts.length?'':'<option value="">Belum ada data</option>'))+opts.map(o=>`<option value="${o.value}">${esc(o.label)}</option>`).join('');
+ if(range==='all')filter.value='';else if(opts.some(o=>o.value===old))filter.value=old;else if(opts.length)filter.value=opts[0].value;
+ let key=filter.value,rows=all.filter(x=>ledgerDateMatch(x,range,key));
+ let sum=k=>rows.reduce((a,x)=>a+(Number(x[k])||0),0);
+ let gross=sum('gross'),net=sum('net'),saving=sum('saving'),dusun=sum('dusun'),desa=sum('desa'),kas=sum('kas'),workers=sum('workers'),kg=sum('kg'),totalRequirement=sum('totalRequirement');
+ $('ledgerSummary').innerHTML=`<div class="stats"><div class="stat"><small>Nilai Bruto Lelang</small><strong>${rupiah(gross)}</strong></div><div class="stat"><small>Hak Bersih Anggota</small><strong>${rupiah(net)}</strong></div><div class="stat"><small>Fee & Kas</small><strong>${rupiah(dusun+desa+kas)}</strong></div><div class="stat"><small>Bayaran Pekerja</small><strong>${rupiah(workers)}</strong></div><div class="stat"><small>Total Nilai + Alokasi</small><strong>${rupiah(totalRequirement)}</strong></div><div class="stat"><small>Total Berat</small><strong>${num(kg)} kg</strong></div><div class="stat"><small>Periode Lelang</small><strong>${rows.length}</strong></div></div>`;
+ $('ledgerReport').innerHTML=rows.length?table(['Tanggal','Transaksi','Berat','Harga Dasar/kg','Nilai Hak Petani','Tabungan','Fee Dusun','Fee Desa','Kas UPPB','Bayaran Pekerja','Total Nilai + Alokasi'],rows.map(x=>[x.date,x.transactions+' transaksi / '+x.people+' anggota',num(x.kg)+' kg',rupiah(x.price),rupiah(x.gross),rupiah(x.saving),rupiah(x.dusun),rupiah(x.desa),rupiah(x.kas),rupiah(x.workers),'<b>'+rupiah(x.totalRequirement)+'</b>'])):'<p class="muted">Belum ada data operasional untuk laporan.</p>';
+ let journalDebit=0,journalCredit=0,journalRows=[];
+ rows.forEach(x=>{let credits=[['Utang Pembayaran Petani',x.net],['Utang Tabungan Penimbang',x.saving],['Utang Fee Dusun',x.dusun],['Utang Fee Desa',x.desa],['Dana Kas UPPB',x.kas],['Utang Pembayaran Pekerja',x.workers]].filter(a=>a[1]>0),debit=x.totalRequirement,credit=credits.reduce((a,c)=>a+c[1],0);journalDebit+=debit;journalCredit+=credit;journalRows.push([x.date,'Piutang / Nilai Pembiayaan Lelang',rupiah(debit),'-']);credits.forEach(c=>journalRows.push([x.date,c[0],'-',rupiah(c[1])]));journalRows.push([x.date,'Total jurnal periode',rupiah(debit),rupiah(credit)])});
+ if(rows.length)journalRows.push(['TOTAL LAPORAN','',rupiah(journalDebit),rupiah(journalCredit)]);
+ $('journalTable').innerHTML=rows.length?table(['Tanggal Periode','Akun','Debit','Kredit'],journalRows):'<p class="muted">Belum ada data untuk diringkas.</p>';
+ $('journalBalance').innerHTML=rows.length?`Pemeriksaan keseimbangan jurnal: Debit <b>${rupiah(journalDebit)}</b> · Kredit <b>${rupiah(journalCredit)}</b> · ${Math.abs(journalDebit-journalCredit)<1?'SEIMBANG':'SELISIH '+rupiah(Math.abs(journalDebit-journalCredit))}`:'Belum ada jurnal untuk diperiksa.';
+}
+$('ledgerRange').onchange=renderLedger;$('ledgerFilter').onchange=renderLedger;
+$('printLedger').onclick=()=>window.print();
+$('exportLedger').onclick=()=>{let range=$('ledgerRange').value,key=$('ledgerFilter').value,filtered=automaticFinancialRows().filter(x=>ledgerDateMatch(x,range,key));let rows=[['Tanggal','Periode ID','Transaksi','Anggota','Berat Kg','Harga Dasar/kg','Nilai Hak Petani','Tabungan','Fee Dusun','Fee Desa','Kas UPPB','Bayaran Pekerja','Total Nilai + Alokasi'],...filtered.map(x=>[x.date,x.periodId,x.transactions,x.people,x.kg,x.price,x.gross,x.saving,x.dusun,x.desa,x.kas,x.workers,x.totalRequirement])];downloadXlsx('laporan-keuangan-otomatis-uppb.xlsx',[{name:'Laporan Otomatis',rows}])};
+const _renderAllOriginal=renderAll;
+renderAll=function(){_renderAllOriginal();if(!$('app').classList.contains('hidden')){renderFee();renderLedger()}};
+updatePeriodPriceBreakdown();
+$('ledgerRange').onchange=renderLedger;$('ledgerFilter').onchange=renderLedger;
+$('printLedger').onclick=()=>window.print();
+
+// Submenu alokasi dan aksi laporan
+$('allocationTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{activeAllocationKind=b.dataset.kind;renderFee()}));
+$('allocationRange').addEventListener('change',renderFee);$('allocationFilter').addEventListener('change',renderFee);$('workerRosterPeriod').addEventListener('change',renderWorkerRoster);$('addWorkerName').addEventListener('click',addWorkerName);$('workerRosterName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addWorkerName()}});
+$('saveAllocationReport').addEventListener('click',saveAllocationReport);$('printAllocationReport').addEventListener('click',printCurrentAllocationReport);$('exportAllocationReport').addEventListener('click',exportCurrentAllocationReport);
+$('editAllocationSource').addEventListener('click',()=>{let range=$('allocationRange').value,key=$('allocationFilter').value,pid=range==='period'?key:(allocationRows(activeAllocationKind,range,key)[0]?.periodId);if(!pid)return alert('Pilih periode yang akan diedit.');editAllocationPeriod(pid)});
+
+renderAll();
+</script>
+</body></html>
