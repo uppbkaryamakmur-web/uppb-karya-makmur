@@ -30,6 +30,7 @@ nav button.active,nav button:hover{background:#e9f2ec;color:var(--green)}
 .login{max-width:420px;margin:7vh auto;padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #193c2512}
 .login .logo{text-align:center;background:var(--green);color:white;padding:22px;border-radius:13px;margin-bottom:20px}
 .login .logo div{font-size:21px;font-weight:800}.right{margin-left:auto}
+.password-wrap{display:flex;gap:8px;align-items:stretch}.password-wrap input{flex:1;min-width:0}.password-toggle{flex:0 0 auto;min-width:54px;padding:0 13px;background:#e8f3eb;color:#145b3d;box-shadow:none;border:1px solid #d9e6dd;font-size:19px}.password-toggle:hover{background:#dcefe2}
 
 :root{--green:#145b3d;--green2:#21865a;--bg:#f2f6f3;--ink:#172820;--muted:#66776d;--line:#dce8df;--white:#fff;--red:#b42318;--shadow:0 12px 32px rgba(22,66,43,.07)}
 body{background:radial-gradient(circle at 90% 0%,#e2f3e8 0,transparent 28%),var(--bg);color:var(--ink)}
@@ -85,7 +86,7 @@ tbody tr:hover{background:#f8fbf9}
  <h2 id="loginTitle">Login Admin</h2>
  <form id="loginForm">
   <div class="field"><label>Email akun Supabase</label><input id="username" type="email" required autocomplete="username" placeholder="nama@email.com"></div>
-  <div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+  <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Lihat password" aria-pressed="false" title="Lihat password">👁</button></div></div>
   <div id="confirmWrap" class="field hidden"><label>Ulangi password</label><input id="confirmPassword" type="password"></div>
   <button style="width:100%" id="loginSubmit">Masuk</button>
  </form>
@@ -255,6 +256,7 @@ async function loginOK(user){
  catch(err){currentUser=null;alert('Login berhasil, tetapi data online belum dapat dibuka. Periksa aturan akses RLS tabel uppb_data. Pesan: '+(err?.message||err));return;}
  $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('adminLabel').textContent=user.email||'ADMIN';$('periodDate').value=today();updatePeriodPriceBreakdown();renderAll();
 }
+$('togglePassword').onclick=()=>{const field=$('password'),visible=field.type==='password';field.type=visible?'text':'password';$('togglePassword').textContent=visible?'🙈':'👁';$('togglePassword').setAttribute('aria-label',visible?'Sembunyikan password':'Lihat password');$('togglePassword').setAttribute('title',visible?'Sembunyikan password':'Lihat password');$('togglePassword').setAttribute('aria-pressed',String(visible));};
 $('loginForm').onsubmit=async e=>{e.preventDefault();const email=$('username').value.trim(),password=$('password').value;$('loginSubmit').disabled=true;$('loginSubmit').textContent='Memeriksa...';try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;await loginOK(data.user)}catch(err){alert('Login gagal: '+(err?.message||'Periksa email dan password Supabase.'))}finally{$('loginSubmit').disabled=false;$('loginSubmit').textContent='Masuk'}};
 $('logoutBtn').onclick=async()=>{await supabaseClient.auth.signOut();currentUser=null;$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginForm').reset();authInit()};
 authInit();
